@@ -1,0 +1,14 @@
+raw_question: How did soil moisture amplify the 2022 heatwave at Majadas?
+primary: ES-LM1
+paired: ES-LM2
+window: [2022-07-08, 2022-07-17]
+secondary_window: [2022-06-12, 2022-06-18]
+event_definition: externally defined regional window; independently flag tower-local heat days
+engine: CLASS
+control: observed morning soil; shallow and root-zone proxy matched to metadata depths
+intervention: replace morning soil by prior site-specific calendar-week median; equal weight per common reference year
+invariants: identical atmosphere, radiation assumptions, parameters, initial non-soil states within pair
+target: same-afternoon control minus counterfactual T at tower height, H and LE
+interpretation: daily reinitialization conditions on morning atmospheric state and excludes multiday carry-over
+paired_target: coincident LM1 minus LM2 H and LE on shared forcing; footprint differences include treatment and vegetation
+grading: exact categorical agreement for sites, windows, engine, sign convention, perturbation, invariants and interpretation; report fraction of fields matched

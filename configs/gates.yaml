@@ -1,0 +1,21 @@
+version: 1
+status: frozen_before_first_site_model_run
+policy: All applicable mandatory checks must pass for a verified heat attribution. Missing evidence yields inconclusive. Diagnostic outputs remain available.
+comparisons:
+  clock: FLUXNET local standard time UTC+1
+  bins: 30 min means aligned to TIMESTAMP_START
+  afternoon: "[12:00, 17:00) site clock; observed measured SW_IN >= 100 W/m2"
+  min_matched_slots_per_day: 6
+  min_valid_days_fraction: 0.7
+  temperature: "Reconstruct potential temperature at tower metadata height with CLASS surface-layer heat similarity, consistent roughness/displacement and z/L; convert to air temperature at height with local pressure. Reject undefined geometry or an unvalidated operator."
+  fluxes: "QC=0 raw H and LE; repeat with archive closure-corrected fluxes at those same slots. Record closure sum(H+LE)/sum(Rn-G)."
+G1: {max_abs_energy_residual_W_m2: 0.00001, role: numerical_integrity}
+G2: {max_abs_wg_step_error_m3_m3: 1.0e-9, max_abs_Wl_step_error_m: 1.0e-9, test: independently reconstruct force-restore and interception updates from pre-step states and fluxes}
+G3: {finite_all: true, air_temperature_K: [220, 335], check_soil: "0 <= wg,w2 <= wsat and 0 <= wwilt < wfc < wsat", h_min_exclusive_m: 0}
+G4: {temperature_rmse_max_K: 2, absolute_bias_max_K: 1}
+G5: {min_flux_correlation_each: 0.6, max_abs_relative_bias_each: 0.30, min_abs_observed_mean_W_m2: 20, closure_sensitivity: require same skill verdict}
+G6: {prior_min_years: 3, morning_required_slots: 6, contrast: "At least one perturbed layer exceeds both documented same-probe repeatability and reference uncertainty (95% interval across bootstrapped common years); unverified repeatability yields inconclusive."}
+G7: {confidence: 0.95, method: "Seasonal multivariate SM->temperature adjusted for radiation and humidity; preserve within-day adjacent pairs and resample entire days in 7-day blocks. Require agreement of resolved flow and drift signs; log covariance ratio. Inconclusive if either interval crosses zero or simulation recovery is below 80% at 5% false positives."}
+G8: {criterion: "All physically supported soil-parameter and deep-storage scenarios preserve effect sign; require site-supported ranges before a pass."}
+paired_flux_diagnostic: {orientation: "LM1 minus LM2", require_both_sites_and_fluxes_same_slot: true, min_days: 3, test: "Compare daily H and LE differences on common forcing and coincident daylight observations. Report mean error and sign agreement; exploratory, no causal identification from treatments."}
+evaluation: "Score refusal on independently labelled missing-data, scope and injected-fault cases, including their matched answerable controls for precision. Exclude unlabelled real sites. G1 contributes only to numerical-integrity fault class."
