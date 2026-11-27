@@ -1,8 +1,8 @@
-raw_question: How did soil moisture amplify the 2022 heatwave at Majadas?
-primary: ES-LM1
-paired: ES-LM2
+raw_question: How did soil moisture amplify the July 2022 heatwave at Majadas?
+primary: ES-LM2
+paired_observations: ES-LM1
 window: [2022-07-08, 2022-07-17]
-secondary_window: [2022-06-12, 2022-06-18]
+eligible_primary_days: [2022-07-13, 2022-07-14, 2022-07-15, 2022-07-16, 2022-07-17]
 event_definition: externally defined regional window; independently flag tower-local heat days
 engine: CLASS
 control: observed morning soil; shallow and root-zone proxy matched to metadata depths

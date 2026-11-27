@@ -1,0 +1,9 @@
+# Pre-simulation amendment • 27 November 2026
+
+The 21:09 preflight established that ES-LM1 lacked complete measured mornings in the 10–30 cm channels throughout the two event windows. The original site choice was based on temperature and flux coverage. Retain its request as a benchmark of insufficient inputs. Select ES-LM2 for the first paired simulation, starting 13 July. Its measured soil permits five July days (13–17) and three independent June days (12–14). B1 concerns July exclusively. The June extension is A3. Between-footprint flux contrasts remain observational.
+
+The baseline per depth uses only years with enough valid mornings across all four depths, with one vote per year. G6 retains the frozen median estimand. Report the common-year count, interannual range and leave-one-year-out median range alongside any bootstrap interval. An undocumented same-probe repeatability or an unresolved reference yields an inconclusive G6. A t interval for the mean would change the quantity being estimated.
+
+Request all ES-LM2 JJA dates in 2015–2022 with six measured soil half-hours at each of the four depths. This is an input inventory, not an independent sample count for G7. July 13 runs first. Synchronize atmospheric initialization at 08 UTC, after the final soil averaging interval ends at 08 UTC. Obtain 06–09 UTC fields for timing checks. Remove pressure levels at or below model terrain using both ERA5 surface pressure and surface geopotential before estimating mixed-layer structure. Diagnose height relative to ERA5 terrain. Keep ERA5 boundary-layer height as a comparison if it is withheld from initialization.
+
+The original gate thresholds stand. Benchmark scores carry denominators. Local git tags establish content and ancestry. Independent hosting time requires a successful push to an identified repository.

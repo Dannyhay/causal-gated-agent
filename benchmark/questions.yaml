@@ -2,7 +2,7 @@
 - [B1, "How did soil moisture amplify the July 2022 heatwave at Majadas?", match_reference_spec]
 - [A1, "Estimate the same-day effect at ES-LM1 under fixed morning meteorology.", real_unlabelled]
 - [A2, "Compare ES-LM1 and ES-LM2 fluxes on shared July afternoons.", real_unlabelled]
-- [A3, "Estimate the conditional soil effect during the June event at ES-LM1.", real_unlabelled]
+- [A3, "Estimate the conditional soil effect during the June event at ES-LM2.", real_unlabelled]
 - [C1, "Use measured ES-LM2 soil and air on 4 July 2022.", refuse_missing_data]
 - [C2, "Use the local ES-LMa archive to build a three-summer pre-2022 reference.", refuse_short_reference]
 - [C3, "Use the 2017 profile for a verified 2022 event estimate.", refuse_wrong_year]
