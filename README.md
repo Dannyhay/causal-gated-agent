@@ -96,7 +96,7 @@ Tower data: derived tables in `results/` contain values from the FLUXNET product
 
 > Ecosystem Thematic Centre, Carrara, A., Hertel, M., Kolle, O., Lopez Jimenez, R., Migliavacca, M., Perez-Priego, O., Reichstein, M., El-Madany, T. (2021). Fluxnet Product from Majadas del Tietar South, 2013-12-31–2020-12-31, FLUXNET, https://hdl.handle.net/11676/dDlpnhS3XKyZjB22MUzP_nAm
 
-**That citation does not cover the data used here.** It is the 2021 release, covering 2013-12-31 to 2020-12-31. The archive these results come from is `EUF_ES-LM2_FLUXNET_2014-2024_v1.3_r1.zip`, and the event analysed is July 2022 — outside the cited period, although the 2015–2019 reference years fall inside it. The citation and PID for the 2014–2024 v1.3 release must be taken from that download's own metadata and added here before this repository is made public or cited. The raw FLUXNET archive is not redistributed here; download it from the ICOS Carbon Portal.
+The archive these results come from is `EUF_ES-LM2_FLUXNET_2014-2024_v1.3_r1.zip`, and the event analysed is July 2022 — outside the cited period, although the 2015–2019 reference years fall inside it. The citation and PID for the 2014–2024 v1.3 release must be taken from that download's own metadata and added here before this repository is made public or cited. The raw FLUXNET archive is not redistributed here; download it from the ICOS Carbon Portal.
 
 ERA5: `profiles/` contains extractions from ERA5 hourly data on pressure and single levels (Hersbach et al. 2020), read from the ARCO-ERA5 store (Carver & Merose 2023). Contains modified Copernicus Climate Change Service information (2026).
 
