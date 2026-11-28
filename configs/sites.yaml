@@ -1,0 +1,30 @@
+# Site registry for the planner's lookup tools. "supported" = the current executor can run it.
+ES-LM2:
+  name: Majadas de Tietar, tower ES-LM2
+  aliases: [Majadas, Majadas de Tietar, ES-LM2]
+  lat: 39.934592
+  lon: -5.775881
+  archive: EUF_ES-LM2_FLUXNET_2014-2024_v1.3_r1.zip
+  years: [2014, 2024]
+  soil_depths_m: [0.05, 0.10, 0.20, 0.30]
+  vegetation: tree-grass savanna (dehesa)
+  note: nutrient-manipulation plot (to verify against BADM)
+  supported: true
+ES-LM1:
+  name: Majadas de Tietar, tower ES-LM1
+  aliases: [ES-LM1]
+  lat: 39.94
+  lon: -5.78
+  years: [2014, 2024]
+  vegetation: tree-grass savanna (dehesa)
+  note: no measured 10-30 cm soil on the July 2022 event mornings; paired flux observations only
+  supported: false
+ES-LMa:
+  name: Majadas de Tietar, tower ES-LMa
+  aliases: [ES-LMa]
+  lat: 39.94
+  lon: -5.77
+  years: [2020, 2025]
+  vegetation: tree-grass savanna (dehesa)
+  note: record starts 2020, fewer than three prior summers for a 2022 reference
+  supported: false

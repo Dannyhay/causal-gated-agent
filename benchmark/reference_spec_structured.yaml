@@ -1,0 +1,29 @@
+# Machine-readable translation of benchmark/reference_spec.yaml (frozen in protocol-v1.1) into the
+# cga.spec.ExperimentSpec fields, written 28 Nov 2026 after the freeze. It does not change the frozen
+# text; where the two differ, the frozen text governs and this file must be corrected.
+# Mapping: primary -> site; paired_observations -> paired_site; window -> window (AEMET regional event);
+# "externally defined regional window" -> event_definition regional_external; engine CLASS -> CLASS4GL;
+# "observed morning soil; shallow and root-zone proxy" -> control observed_morning_soil, layers [wg, w2];
+# "prior site-specific calendar-week median; equal weight per common reference year"
+#   -> intervention prior_calendar_week_median; invariants -> the four listed; target "control minus
+# counterfactual T at tower height, H and LE" -> targets [T15, H, LE], sign control_minus_reference;
+# interpretation -> same_day_conditional_on_morning_atmosphere. eligible_primary_days are not a spec field:
+# days are resolved by the validator from the window (15 July is then excluded for gap-filled radiation).
+question: How did soil moisture amplify the July 2022 heatwave at Majadas?
+status: plan
+question_type: soil_moisture_counterfactual
+site: ES-LM2
+paired_site: ES-LM1
+window: ["2022-07-08", "2022-07-17"]
+event_definition: regional_external
+event_source: extremadura_2022_07
+engine: CLASS4GL
+control: observed_morning_soil
+intervention: prior_calendar_week_median
+layers: [wg, w2]
+invariants: [atmosphere, radiation, parameters, non_soil_initial_state]
+targets: [T15, H, LE]
+sign_convention: control_minus_reference
+interpretation: same_day_conditional_on_morning_atmosphere
+atmosphere_same_day: true
+gates: [G1, G2, G3, G4, G5, G6, G7, G8]

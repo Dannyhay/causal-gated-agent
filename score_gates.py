@@ -240,7 +240,8 @@ def grounded(text, report):
             values.extend([x, 100 * x])
     walk(report)
     # Labels, not results: gate names, the site, the event date, the sensor height and units.
-    scrubbed = re.sub(r"\d{4}-\d{2}-\d{2}|\d{2}:\d{2}|\bG\d\b|ES-LM2|15 m|10-30 cm|95 %|W m-2", " ", text)
+    scrubbed = re.sub(r"\d{4}-\d{2}-\d{2}|\d{2}:\d{2}|\b[A-Za-z][A-Za-z-]*\d\w*|15 m|10-30 cm|95 %|W m-2", " ", text)
+    # (names containing digits such as ERA5, CLASS4GL, G4 or ES-LM2 are labels, not results)
     for tok in re.findall(r"-?\d+(?:\.\d+)?", scrubbed):
         d = len(tok.split(".")[1]) if "." in tok else 0
         if not any(abs(round(v, d) - float(tok)) < 10 ** -d * 0.51 for v in values):

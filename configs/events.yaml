@@ -1,0 +1,8 @@
+# Externally defined regional heat events usable as experiment windows. Each entry needs a source.
+- id: extremadura_2022_07
+  region: Extremadura, Spain
+  sites: [ES-LM2, ES-LM1, ES-LMa]
+  window: [2022-07-08, 2022-07-17]
+  kind: heatwave
+  source: "AEMET, Avance climatologico mensual, Extremadura, julio 2022 (heatwave 8-17 July; Caceres record 43.4 C on 14 July)"
+  url: https://www.aemet.es/documentos/es/serviciosclimaticos/vigilancia_clima/resumenes_climat/ccaa/extremadura/avance_climat_ext_jul_2022.pdf
