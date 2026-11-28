@@ -10,16 +10,26 @@ A question such as *"How did soil moisture amplify the 2022 heatwave at ES-LM2 (
 
 ```mermaid
 flowchart TD
-    Q[Natural-language question] --> P[LLM planner<br/>tools + validator retries]
-    P --> S[Experiment spec<br/>frozen protocol, gates.yaml]
-    S --> R[CLASS4GL runs<br/>5 soil states x 12 parameter sets]
-    T[(Tower data<br/>FLUXNET ES-LM2)] --> R
-    E[(ERA5 column<br/>ARCO-ERA5)] --> R
-    R --> G[Deterministic gates<br/>G1-G8]
+    Q[Natural-language question] --> P[LLM planner<br/>tools, then submit_spec]
+    P --> V[Spec validator<br/>code]
+    V -- "errors, max 3 attempts" --> P
+    V --> X[Executor runs CLASS4GL<br/>5 soil states x 12 parameter sets]
+    T[(Tower data<br/>FLUXNET ES-LM2)] --> X
+    E[(ERA5 profiles<br/>503 mornings)] --> X
+    X --> G[Deterministic gates G1-G8]
     T --> G
-    G --> D{Answer / withhold / refuse}
-    D --> W[LLM reply, slot-filled numbers<br/>checked by code, template fallback]
+    G --> D{Decision<br/>answer / withhold / refuse}
+    D --> W[LLM reply writer<br/>placeholders, never numbers]
+    W --> C[Code fills and checks every number]
+    C -- "errors, max 3 attempts" --> W
+    C --> R[Reply + replayable run card]
 ```
+
+Purple in the drawing of this, and `LLM planner` and `LLM reply writer` here, are the only two stages an
+LLM touches: it proposes a specification and writes prose. Code validates the specification, runs the
+model, scores the gates, decides, and fills in every number. Both LLM stages are fenced by a code check
+that can send the work back, and the reply falls back to a fixed template if three drafts fail.
+
 
 Design rules:
 - **The LLM never computes or verifies numbers.** All numbers come from code.
