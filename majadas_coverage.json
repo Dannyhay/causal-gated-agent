@@ -1,0 +1,46 @@
+[
+  {
+    "source": "EUF_ES-LM1_FLUXNET_FLUXMET_HH_2014-2024_v1.3_r1.csv",
+    "no_measured_TA": [],
+    "partial_TA_days_below_44": [],
+    "measured_slots_July_8_12": {
+      "TA_F_MDS": 240,
+      "H_F_MDS": 216,
+      "LE_F_MDS": 189,
+      "SWC_F_MDS_1": 240
+    },
+    "expected_slots_July_8_12": 240
+  },
+  {
+    "source": "EUF_ES-LM2_FLUXNET_FLUXMET_HH_2014-2024_v1.3_r1.csv",
+    "no_measured_TA": [
+      [
+        "2022-06-16",
+        "2022-07-11"
+      ]
+    ],
+    "partial_TA_days_below_44": [
+      "2022-06-15",
+      "2022-07-12"
+    ],
+    "measured_slots_July_8_12": {
+      "TA_F_MDS": 32,
+      "H_F_MDS": 29,
+      "LE_F_MDS": 26,
+      "SWC_F_MDS_1": 32
+    },
+    "expected_slots_July_8_12": 240
+  },
+  {
+    "source": "ICOS_ES-LMa_FLUXNET_FLUXMET_HH_2020-2025_v1.3_r1.csv",
+    "no_measured_TA": [],
+    "partial_TA_days_below_44": [],
+    "measured_slots_July_8_12": {
+      "TA_F_MDS": 240,
+      "H_F_MDS": 207,
+      "LE_F_MDS": 192,
+      "SWC_F_MDS_1": 240
+    },
+    "expected_slots_July_8_12": 240
+  }
+]

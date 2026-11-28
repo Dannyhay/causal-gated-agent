@@ -1,0 +1,6 @@
+{
+  "case": "upstream coupled installation check",
+  "steps": 720,
+  "max_abs_energy_residual_W_m2": 4.220623850414995e-12,
+  "core_sha256": "195ebc29f91b781414f5c5b6e225109115baa4d50e0a1e334728cf2fedf7c33e"
+}

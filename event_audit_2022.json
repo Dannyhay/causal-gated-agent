@@ -1,0 +1,159 @@
+{
+  "site": "ES-LM2",
+  "year": 2022,
+  "source_member": "EUF_ES-LM2_FLUXNET_FLUXMET_HH_2014-2024_v1.3_r1.csv",
+  "archive_sha256": "0a059ed6209068ede8618c6048c11ed414aa797ccdb0a566ada6b44282aafecd",
+  "baseline_days_by_year": {
+    "2014": 92,
+    "2015": 92,
+    "2016": 92,
+    "2017": 92,
+    "2018": 92,
+    "2019": 92,
+    "2020": 92,
+    "2021": 92
+  },
+  "threshold_C": 38.5985,
+  "valid_target_days": 64,
+  "expected_half_hours": 4416,
+  "observed_fraction": {
+    "TA_F_MDS": 0.7060688405797102,
+    "SWC_F_MDS_1": 0.7060688405797102,
+    "H_F_MDS": 0.6634963768115942,
+    "LE_F_MDS": 0.5541213768115942,
+    "G_F_MDS": 0.7060688405797102,
+    "VPD_F_MDS": 0.7060688405797102,
+    "SWC_F_MDS_2": 0.7060688405797102,
+    "SWC_F_MDS_3": 0.7060688405797102,
+    "SWC_F_MDS_4": 0.7060688405797102,
+    "NETRAD": 0.7060688405797102
+  },
+  "events": [
+    {
+      "start": "2022-07-13",
+      "end": "2022-07-17",
+      "morning_soil_by_sensor": {
+        "SWC_F_MDS_1": {
+          "valid_reference_years": 7,
+          "event_morning_vol_pct": 8.6005,
+          "reference_median_vol_pct": 8.772499999999999
+        },
+        "SWC_F_MDS_2": {
+          "valid_reference_years": 4,
+          "event_morning_vol_pct": 5.901666666666666,
+          "reference_median_vol_pct": 8.792583333333333
+        },
+        "SWC_F_MDS_3": {
+          "valid_reference_years": 5,
+          "event_morning_vol_pct": 11.708333333333334,
+          "reference_median_vol_pct": 13.113166666666666
+        },
+        "SWC_F_MDS_4": {
+          "valid_reference_years": 5,
+          "event_morning_vol_pct": 10.4255,
+          "reference_median_vol_pct": 10.754333333333333
+        }
+      },
+      "confirmed_start": false,
+      "confirmed_end": true,
+      "days": 5,
+      "peak_C": 43.697,
+      "observed_fraction": {
+        "TA_F_MDS": 1.0,
+        "SWC_F_MDS_1": 1.0,
+        "H_F_MDS": 0.8916666666666667,
+        "LE_F_MDS": 0.7916666666666666,
+        "G_F_MDS": 1.0,
+        "VPD_F_MDS": 1.0,
+        "SWC_F_MDS_2": 1.0,
+        "SWC_F_MDS_3": 1.0,
+        "SWC_F_MDS_4": 1.0,
+        "NETRAD": 1.0
+      }
+    },
+    {
+      "start": "2022-07-21",
+      "end": "2022-07-24",
+      "morning_soil_by_sensor": {
+        "SWC_F_MDS_1": {
+          "valid_reference_years": 7,
+          "event_morning_vol_pct": 8.3715,
+          "reference_median_vol_pct": 8.132333333333333
+        },
+        "SWC_F_MDS_2": {
+          "valid_reference_years": 5,
+          "event_morning_vol_pct": 5.573666666666667,
+          "reference_median_vol_pct": 8.224333333333332
+        },
+        "SWC_F_MDS_3": {
+          "valid_reference_years": 5,
+          "event_morning_vol_pct": 11.397833333333333,
+          "reference_median_vol_pct": 13.4325
+        },
+        "SWC_F_MDS_4": {
+          "valid_reference_years": 5,
+          "event_morning_vol_pct": 10.210833333333333,
+          "reference_median_vol_pct": 10.761166666666668
+        }
+      },
+      "confirmed_start": true,
+      "confirmed_end": true,
+      "days": 4,
+      "peak_C": 40.6,
+      "observed_fraction": {
+        "TA_F_MDS": 1.0,
+        "SWC_F_MDS_1": 1.0,
+        "H_F_MDS": 0.9427083333333334,
+        "LE_F_MDS": 0.8333333333333334,
+        "G_F_MDS": 1.0,
+        "VPD_F_MDS": 1.0,
+        "SWC_F_MDS_2": 1.0,
+        "SWC_F_MDS_3": 1.0,
+        "SWC_F_MDS_4": 1.0,
+        "NETRAD": 1.0
+      }
+    },
+    {
+      "start": "2022-07-30",
+      "end": "2022-08-03",
+      "morning_soil_by_sensor": {
+        "SWC_F_MDS_1": {
+          "valid_reference_years": 7,
+          "event_morning_vol_pct": 8.295,
+          "reference_median_vol_pct": 7.952999999999999
+        },
+        "SWC_F_MDS_2": {
+          "valid_reference_years": 5,
+          "event_morning_vol_pct": 5.401666666666667,
+          "reference_median_vol_pct": 7.044333333333333
+        },
+        "SWC_F_MDS_3": {
+          "valid_reference_years": 5,
+          "event_morning_vol_pct": 11.177666666666667,
+          "reference_median_vol_pct": 12.905333333333333
+        },
+        "SWC_F_MDS_4": {
+          "valid_reference_years": 5,
+          "event_morning_vol_pct": 10.037666666666667,
+          "reference_median_vol_pct": 10.718833333333334
+        }
+      },
+      "confirmed_start": true,
+      "confirmed_end": true,
+      "days": 5,
+      "peak_C": 41.087,
+      "observed_fraction": {
+        "TA_F_MDS": 1.0,
+        "SWC_F_MDS_1": 1.0,
+        "H_F_MDS": 0.925,
+        "LE_F_MDS": 0.7208333333333333,
+        "G_F_MDS": 1.0,
+        "VPD_F_MDS": 1.0,
+        "SWC_F_MDS_2": 1.0,
+        "SWC_F_MDS_3": 1.0,
+        "SWC_F_MDS_4": 1.0,
+        "NETRAD": 1.0
+      }
+    }
+  ]
+}
