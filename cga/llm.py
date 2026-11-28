@@ -24,15 +24,33 @@ class Backend:
 
 
 class Claude(Backend):
-    """Anthropic Messages API (https://docs.claude.com). Needs ANTHROPIC_API_KEY."""
+    """Anthropic Messages API. Credentials, in the order the SDKs and the ant CLI use:
+
+    ANTHROPIC_API_KEY   a Console API key (sk-ant-...), sent as x-api-key;
+    ANTHROPIC_AUTH_TOKEN  an OAuth bearer token, sent as Authorization: Bearer. Get one after
+                          `ant auth login` with `export ANTHROPIC_AUTH_TOKEN=$(ant auth print-credentials --access-token)`.
+                          These tokens are short-lived, so re-export before a long benchmark run.
+    """
     name = "claude"
 
-    def __init__(self, model=None, temperature=0.0, max_tokens=2048, url="https://api.anthropic.com/v1/messages"):
+    def __init__(self, model=None, temperature=0.0, max_tokens=2048, url=None):
         self.model = model or os.environ.get("CGA_CLAUDE_MODEL", "claude-sonnet-5-5")
-        self.temperature, self.max_tokens, self.url = temperature, max_tokens, url
-        self.key = os.environ.get("ANTHROPIC_API_KEY")
-        if not self.key:
-            raise RuntimeError("Set ANTHROPIC_API_KEY to use the Claude backend")
+        self.temperature, self.max_tokens = temperature, max_tokens
+        self.url = url or os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/") + "/v1/messages"
+        self.auth = self.credentials()
+
+    @staticmethod
+    def credentials(env=None):
+        env = env if env is not None else os.environ
+        if env.get("ANTHROPIC_API_KEY"):
+            return dict(source="api_key", headers={"x-api-key": env["ANTHROPIC_API_KEY"]})
+        if env.get("ANTHROPIC_AUTH_TOKEN"):
+            return dict(source="auth_token", headers={"authorization": "Bearer " + env["ANTHROPIC_AUTH_TOKEN"]})
+        raise RuntimeError("No credentials: set ANTHROPIC_API_KEY to a Console API key, or run `ant auth login` and "
+                           "export ANTHROPIC_AUTH_TOKEN=$(ant auth print-credentials --access-token)")
+
+    def describe(self):
+        return dict(super().describe(), credential_source=self.auth["source"])
 
     @staticmethod
     def _messages(turns):
@@ -53,7 +71,7 @@ class Claude(Backend):
         body = dict(model=self.model, max_tokens=self.max_tokens, temperature=self.temperature, system=system,
                     tools=tools, messages=self._messages(turns))
         req = urllib.request.Request(self.url, data=json.dumps(body).encode(), method="POST", headers={
-            "x-api-key": self.key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+            **self.auth["headers"], "anthropic-version": "2023-06-01", "content-type": "application/json"})
         with urllib.request.urlopen(req, timeout=120) as r:
             resp = json.loads(r.read())
         text = "".join(b.get("text", "") for b in resp["content"] if b["type"] == "text")

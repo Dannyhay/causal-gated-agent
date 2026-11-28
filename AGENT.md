@@ -14,7 +14,7 @@ question --planner (LLM, tools)--> ExperimentSpec --validator (code)--> eligible
 | `cga/executor.py` | spec → `pilot_pair.py`, `score_g6.py`, `score_gates.py` | no |
 | `cga/planner.py` | tool-calling loop; finishes with `submit_spec`; validator errors fed back, ≤ 3 attempts | yes |
 | `cga/reply.py` | the LLM writes `{{path\|format}}` placeholders; code fills numbers and checks paths, bare digits, decision consistency and named failed gates; ≤ 3 attempts, then the template | yes |
-| `cga/llm.py` | `Claude` (Messages API, `ANTHROPIC_API_KEY`), `Ollama` (local `/api/chat`), `Mock` (scripted, tests) | — |
+| `cga/llm.py` | `Claude` (Messages API; `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN`), `Ollama` (local `/api/chat`), `Mock` (scripted, tests) | — |
 | `cga/ask.py` | end to end, writes `run_card.json`; `--replay` reruns a card's spec with no LLM | — |
 | `cga/bench.py` | planner benchmark over `benchmark/questions.yaml` | — |
 
@@ -22,8 +22,14 @@ Prompts are versioned in `prompts/`; their SHA-256 is recorded in every run card
 
 ## Run
 
+Credentials for the hosted backend, either way (an API key wins if both are set):
+
 ```bash
-export ANTHROPIC_API_KEY=...                          # hosted backend
+export ANTHROPIC_API_KEY=sk-ant-...                                      # Console API key
+ant auth login && export ANTHROPIC_AUTH_TOKEN=$(ant auth print-credentials --access-token)   # or OAuth, short-lived
+```
+
+```bash
 python -m cga.ask "How did soil moisture amplify the July 2022 heatwave at Majadas?" \
   --backend claude --archive-dir ~/Documents/Codex/2026-08-29/do/outputs/fluxnet-2025/archives \
   --package ~/Documents/Work_Station/CLASS4GL/CLASS_Local_Package --out runs/ask_001

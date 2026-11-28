@@ -125,6 +125,16 @@ class Formats(unittest.TestCase):
         self.assertEqual(m[1]["content"][0]["type"], "tool_use")
         self.assertEqual(m[2], {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t1", "content": "{}"}]})
 
+    def test_credential_sources(self):
+        self.assertEqual(Claude.credentials({"ANTHROPIC_API_KEY": "sk-ant-x"}),
+                         dict(source="api_key", headers={"x-api-key": "sk-ant-x"}))
+        self.assertEqual(Claude.credentials({"ANTHROPIC_AUTH_TOKEN": "oauth-x"}),
+                         dict(source="auth_token", headers={"authorization": "Bearer oauth-x"}))
+        # an API key wins when both are set, as the SDKs and the ant CLI do
+        self.assertEqual(Claude.credentials({"ANTHROPIC_API_KEY": "k", "ANTHROPIC_AUTH_TOKEN": "t"})["source"], "api_key")
+        with self.assertRaises(RuntimeError):
+            Claude.credentials({})
+
     def test_ollama_messages(self):
         m = Ollama._messages("sys", self.TURNS)
         self.assertEqual(m[0]["role"], "system")
