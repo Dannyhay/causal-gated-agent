@@ -14,8 +14,21 @@ REASON_TEXT = {
 }
 
 
-def commands(spec, resolution, package, archive, out, python=sys.executable):
-    """argv lists, in order: one pilot run per eligible day, G6, pooled gates."""
+def paired_archives(archive_dir):
+    """The two archives the paired-flux diagnostic needs, or None if either is missing."""
+    if archive_dir is None:
+        return None
+    d = Path(archive_dir)
+    found = {s: list(d.glob(f"*_{s}_*.zip")) for s in ("ES-LM1", "ES-LM2")}
+    return d if all(found.values()) else None
+
+
+def commands(spec, resolution, package, archive, out, python=sys.executable, archive_dir=None):
+    """argv lists, in order: one pilot run per eligible day, the paired-flux diagnostic when a paired
+    site is specified and both archives exist, G6, then the pooled gates.
+
+    The paired diagnostic is exploratory (configs/gates.yaml: "no causal identification from
+    treatments"); it writes its own tables and takes no part in the decision."""
     if spec.status != "plan" or not resolution or not resolution.get("days"):
         raise ValueError("Only a valid plan with eligible days can be executed")
     out = Path(out)
@@ -24,6 +37,10 @@ def commands(spec, resolution, package, archive, out, python=sys.executable):
         d = out / f"{resolution['site']}_{day.replace('-', '')}"
         runs.append(d)
         cmds.append([python, str(ROOT / "pilot_pair.py"), str(package), str(archive), str(ROOT / "profiles"), str(d), "--day", day])
+    if spec.paired_site:
+        d = paired_archives(archive_dir)
+        if d is not None:
+            cmds.append([python, str(ROOT / "paired_towers.py"), str(d), str(out / "paired_diagnostic")])
     g6 = out / "g6.json"
     cmds.append([python, str(ROOT / "score_g6.py"), str(archive), str(g6), "--days", *resolution["days"]])
     score = [python, str(ROOT / "score_gates.py"), *map(str, runs), "--archive", str(archive), "--g6", str(g6), "--out", str(out / "score")]

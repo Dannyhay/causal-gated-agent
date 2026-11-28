@@ -62,7 +62,10 @@ def main(argv=None):
     if spec.status != "plan":
         card["answer"] = refusal_text(spec)
         return _finish(a.out, card)
-    cmds = commands(spec, resolution, a.package, tools.archive(resolution["site"]), a.out, python=sys.executable)
+    cmds = commands(spec, resolution, a.package, tools.archive(resolution["site"]), a.out,
+                    python=sys.executable, archive_dir=a.archive_dir)
+    if spec.paired_site and not any("paired_towers.py" in c[1] for c in cmds):
+        card["paired_diagnostic"] = f"not run: an archive for {spec.paired_site} or ES-LM2 was not found in {a.archive_dir}"
     card["commands"] = cmds
     run(cmds)
     report = json.loads((a.out / "score" / "gate_report.json").read_text())

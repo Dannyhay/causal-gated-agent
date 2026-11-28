@@ -97,6 +97,22 @@ class Unit(unittest.TestCase):
         self.assertIn("--exclude", score)
         self.assertTrue(any(x.startswith("2022-07-15=") and "gap-filled" in x for x in score))
 
+    def test_paired_site_triggers_the_diagnostic(self):
+        import tempfile
+        _, res = validate(reference(), StubTools())
+        with tempfile.TemporaryDirectory() as d:
+            for s in ("ES-LM1", "ES-LM2"):
+                (Path(d) / f"EUF_{s}_FLUXNET_2014-2024_v1.3_r1.zip").write_bytes(b"")
+            cmds = commands(reference(), res, "/pkg", "/a.zip", "/out", python="python", archive_dir=d)
+            self.assertTrue(any("paired_towers.py" in c[1] for c in cmds))
+        # a missing partner archive must not add the command, and must not stop the run
+        cmds = commands(reference(), res, "/pkg", "/a.zip", "/out", python="python", archive_dir="/nonexistent")
+        self.assertFalse(any("paired_towers.py" in c[1] for c in cmds))
+        self.assertEqual(sum("pilot_pair.py" in c[1] for c in cmds), 4)
+
+    def test_site_info_exposes_the_paired_tower(self):
+        self.assertEqual(StubTools().site_info("Majadas")["paired_site"], "ES-LM1")
+
     def test_grade(self):
         self.assertEqual(grade(reference(), reference())["fraction_matched"], 1.0)
         s = reference()

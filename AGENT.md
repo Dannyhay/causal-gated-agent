@@ -48,6 +48,29 @@ Model IDs: `CGA_CLAUDE_MODEL` (default `claude-sonnet-5-5`), `CGA_OLLAMA_MODEL` 
 
 Check the connection before a run: `python -m cga.llm [--backend ollama] [--model ID]` makes a plain call and a call carrying the planner's tools, and prints the API's own error if either fails.
 
+## First live run (28 Nov 2026, claude-sonnet-5-5)
+
+`runs/ask_001`, question "How did soil moisture amplify the July 2022 heatwave at Majadas?":
+
+| | |
+|---|---|
+| Planner | accepted on the first attempt, 3 turns, 9.4k input / 1.0k output tokens |
+| Tools called | `site_info("Majadas")`, `list_sites`, `regional_events`, `check_eligibility`, `submit_spec` |
+| Spec vs frozen reference | 15 of 16 graded fields (0.938); the mismatch was `paired_site` |
+| Decision | refuse (G5) — the same verdict and numbers as the hand-run pipeline |
+| Reply | written by the LLM, accepted on the first attempt |
+
+The `paired_site` mismatch was a flaw in this layer, not in the planner: nothing in the site registry
+said ES-LM1 is ES-LM2's paired tower, and the executor ignored the field even when set. `site_info` now
+reports `paired_site`, and the executor runs the frozen `paired_flux_diagnostic` (`paired_towers.py`) when
+a paired site is given and both archives exist. That diagnostic is exploratory and takes no part in the
+decision; if a partner archive is missing, the run card says so instead of silently skipping it.
+
+Three defects in the first reply, all now guarded: a bare `%` format spec printed six decimals; the model
+called G5 "the surface energy balance check" (that is G1/G2), so the report now carries `gate_names`; and
+"Six days were excluded" passed every check, because a quantity spelled as a word is invisible to a digit
+scan.
+
 ## Status
 
 Tested with scripted (mock) responses only: planner success, validator-driven retry, failure after three attempts, out-of-scope and insufficient-data refusals, every reply check, the template fallback, and both live message formats. No live Claude or Ollama call has been made yet. End to end with a scripted backend on the real ES-LM2 data, the run reproduces the 13–17 July refusal, and `--replay` reaches the same spec and decision without an LLM.

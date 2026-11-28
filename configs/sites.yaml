@@ -9,6 +9,8 @@ ES-LM2:
   soil_depths_m: [0.05, 0.10, 0.20, 0.30]
   vegetation: tree-grass savanna (dehesa)
   note: nutrient-manipulation plot (to verify against BADM)
+  paired_site: ES-LM1
+  paired_note: ES-LM1 shares the atmosphere and is the paired-flux diagnostic partner (configs/gates.yaml paired_flux_diagnostic)
   supported: true
 ES-LM1:
   name: Majadas de Tietar, tower ES-LM1
