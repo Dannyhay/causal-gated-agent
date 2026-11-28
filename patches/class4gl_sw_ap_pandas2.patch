@@ -1,0 +1,56 @@
+--- a/class4gl/model.py	2026-11-28 01:41:01.131903302 +0100
++++ b/class4gl/model.py	2026-11-28 01:41:01.167165232 +0100
+@@ -1233,13 +1233,13 @@
+             # theta variables of the mixed-layer to nan values, since the
+             # mixed-layer values should overwritte by the mixed-layer
+             # calculations of class.
+-            self.air_ap['theta'][0:3] = np.nan 
+-            self.air_ap['p'][0:3] = np.nan 
+-            self.air_ap['q'][0:3] = np.nan 
+-            self.air_ap['u'][0:3] = np.nan 
+-            self.air_ap['v'][0:3] = np.nan 
+-            self.air_ap['t'][0:3] = np.nan 
+-            self.air_ap['z'][0:3] = np.nan 
++            self.air_ap.iloc[0:3, self.air_ap.columns.get_loc('theta')] = np.nan  # pandas>=2 (was chained assignment)
++            self.air_ap.iloc[0:3, self.air_ap.columns.get_loc('p')] = np.nan  # pandas>=2 (was chained assignment)
++            self.air_ap.iloc[0:3, self.air_ap.columns.get_loc('q')] = np.nan  # pandas>=2 (was chained assignment)
++            self.air_ap.iloc[0:3, self.air_ap.columns.get_loc('u')] = np.nan  # pandas>=2 (was chained assignment)
++            self.air_ap.iloc[0:3, self.air_ap.columns.get_loc('v')] = np.nan  # pandas>=2 (was chained assignment)
++            self.air_ap.iloc[0:3, self.air_ap.columns.get_loc('t')] = np.nan  # pandas>=2 (was chained assignment)
++            self.air_ap.iloc[0:3, self.air_ap.columns.get_loc('z')] = np.nan  # pandas>=2 (was chained assignment)
+ 
+             # Update the vertical profiles: 
+             #   - new mixed layer properties( h, theta, q ...)
+@@ -1247,19 +1247,17 @@
+ 
+             # Three data points at the bottom that describe the mixed-layer
+             # properties
+-            air_ap_head = self.air_ap.iloc[0:3] # make an empty table with similar
++            air_ap_head = self.air_ap.iloc[0:3].copy() # pandas>=2: explicit copy; make an empty table with similar
+                                            # columns as air_ap
+             # air_ap_head['z'].iloc[0] = 2.
+             # air_ap_head['z'].iloc[1] = self.__dict__['h']
+             # air_ap_head['z'].iloc[2] = self.__dict__['h']
+-            air_ap_head.values[:,list(air_ap_head.columns).index('z')] = \
+-                        [2.,self.__dict__['h'],self.__dict__['h']]
++            air_ap_head['z'] = [2.,self.__dict__['h'],self.__dict__['h']]  # pandas>=2 (was .values write)
+             for var in ['theta','q','u','v']:
+ 
+-                air_ap_head.values[:,list(air_ap_head.columns).index(var)] = \
+-                        [self.__dict__[var], \
++                air_ap_head[var] = [self.__dict__[var], \
+                          self.__dict__[var], \
+-                         self.__dict__[var] + self.__dict__['d'+var]]
++                         self.__dict__[var] + self.__dict__['d'+var]]  # pandas>=2 (was .values write)
+                 
+             #print(self.air_ap)
+ 
+@@ -1312,7 +1310,7 @@
+                   (itop >= (len(air_ap_tail_orig)-1)) \
+                    :
+ 
+-                    air_ap_tail = air_ap_tail.append(air_ap_tail_orig.iloc[ibottom:(itop+1)].mean(),ignore_index=True)
++                    air_ap_tail = pd.concat([air_ap_tail, air_ap_tail_orig.iloc[ibottom:(itop+1)].mean().to_frame().T],ignore_index=True)  # pandas>=2 (was DataFrame.append)
+                     ibottom = itop+1
+                     theta_low = air_ap_tail.theta.iloc[-1]
+                     z_low =     air_ap_tail.z.iloc[-1]

@@ -1,0 +1,16 @@
+{
+  "status": "exploratory_placeholder_grid",
+  "note": "Not the G8 adjudication grid. G8 still requires site-supported, texture-consistent bounds. These values bracket the preregistered pilot baseline so that the parameter dependence of the first event pair is visible from the first run.",
+  "baseline": {"wwilt": 0.08, "wfc": 0.22, "wsat": 0.38},
+  "grid": {
+    "wwilt": [0.06, 0.07, 0.08, 0.09],
+    "wfc": [0.18, 0.22, 0.26],
+    "wsat": [0.38]
+  },
+  "variants": {
+    "full": "wg from 5 cm reference, w2 from 10-30 cm reference (preregistered intervention)",
+    "wg_only": "wg from 5 cm reference, w2 observed",
+    "w2_only": "wg observed, w2 from 10-30 cm reference",
+    "robust20_only": "wg observed, w2 recomputed with only the 20 cm channel replaced by its reference"
+  }
+}
