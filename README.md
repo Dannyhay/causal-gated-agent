@@ -25,10 +25,10 @@ flowchart TD
     C --> R[Reply + replayable run card]
 ```
 
-Purple in the drawing of this, and `LLM planner` and `LLM reply writer` here, are the only two stages an
-LLM touches: it proposes a specification and writes prose. Code validates the specification, runs the
-model, scores the gates, decides, and fills in every number. Both LLM stages are fenced by a code check
-that can send the work back, and the reply falls back to a fixed template if three drafts fail.
+An LLM touches exactly two stages: it proposes a specification, and it writes prose. Code validates the
+specification, runs the model, scores the gates, decides, and supplies every number. Each LLM stage is
+fenced by a code check that can hand the work back — up to three attempts — and the reply falls back to a
+fixed template if three drafts fail.
 
 
 Design rules:
