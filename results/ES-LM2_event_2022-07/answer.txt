@@ -1,0 +1,8 @@
+I cannot give a reliable answer for ES-LM2 on the event afternoons 2022-07-13, 2022-07-14, 2022-07-16, 2022-07-17.
+2022-07-15 was not simulated: three of its afternoon shortwave half-hours (14:00-15:00 UTC) are gap-filled, and the pilot requires measured radiation.
+The model reproduces the observed afternoon air temperature at 15 m (bias -0.40 K, RMSE 1.17 K over 40 half-hours), so the temperature check (G4) passes.
+But it splits the surface energy wrongly. Over the same afternoons sensible heat is 406 W m-2 against 302 W m-2 measured (35 %), and evaporation is 12 W m-2 against 53 W m-2 (-78 %, correlation 0.19, 34 half-hours). The flux check (G5) fails with measured fluxes and with fluxes corrected for the tower's energy-balance gap.
+A model that gets temperature right with the wrong partition can give the wrong answer to a soil-moisture question, so its estimate is withheld.
+The soil-moisture contrast (G6) is inconclusive. On 5 of 5 event mornings the 10-30 cm layer was drier than the 95 % interval of the reference years, but the probes' same-probe repeatability is not documented.
+Withheld model estimate (not an answer): 0.21 K warmer afternoons on average (0.16 to 0.26 K across days, 0.13 to 0.30 K across the soil-parameter sweep).
+Not yet passed or evaluated: G2, G3, G6, G7, G8.

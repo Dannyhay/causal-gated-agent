@@ -1,0 +1,418 @@
+{
+  "event_day": "2022-07-14",
+  "status": "exploratory_unverified_event_pair",
+  "atmospheric_initialization": {
+    "theta": 307.09175327393694,
+    "gammatheta": 0.00469931579975436,
+    "dtheta": 0.5641125701275769,
+    "q": 0.008239786140620708,
+    "gammaq": -2.777425982755373e-06,
+    "dq": -0.0014155736471065852,
+    "u": -2.650355339050293,
+    "gammau": -0.0031363301115662928,
+    "du": -1.0322549643898271,
+    "v": -0.2752847671508789,
+    "gammav": 0.004118175197180317,
+    "dv": 0.3886612399132974,
+    "h": 447.7560653750136,
+    "Ps": 98447.0,
+    "sp": 98447.0,
+    "divU": 4.15549357828122e-06
+  },
+  "atmosphere_setup": {
+    "mode": "profile",
+    "era5_surface_pressure_Pa": 96027.9375,
+    "station_pressure_Pa": 98447.0,
+    "terrain_offset_m": 222.52193451563855,
+    "era5_blh_m": 225.234130859375,
+    "theta_reference": "station surface pressure",
+    "profile_levels_above_h": 10,
+    "station_pressure_column": "PA_F"
+  },
+  "soil": {
+    "control": {
+      "wg": 0.0859099999999999,
+      "w2": 0.09937874999999997
+    },
+    "full": {
+      "wg": 0.103475,
+      "w2": 0.1166870833333333
+    },
+    "wg_only": {
+      "wg": 0.103475,
+      "w2": 0.09937874999999997
+    },
+    "w2_only": {
+      "wg": 0.0859099999999999,
+      "w2": 0.1166870833333333
+    },
+    "robust20_only": {
+      "wg": 0.0859099999999999,
+      "w2": 0.10818541666666663
+    }
+  },
+  "changed_inputs": {
+    "full": [
+      "w2",
+      "wg"
+    ],
+    "wg_only": [
+      "wg"
+    ],
+    "w2_only": [
+      "w2"
+    ],
+    "robust20_only": [
+      "w2"
+    ]
+  },
+  "preregistered_baseline": {
+    "parameters": {
+      "wwilt": 0.08,
+      "wfc": 0.22,
+      "wsat": 0.38
+    },
+    "exploratory_paired_metrics": {
+      "full": {
+        "T15_K": {
+          "matched_slots": 10,
+          "control_minus_reference": 0.2269572589198674
+        },
+        "H": {
+          "matched_slots": 10,
+          "control_minus_reference": 11.75774418963095
+        },
+        "LE": {
+          "matched_slots": 10,
+          "control_minus_reference": -10.960336548368408
+        },
+        "LEveg": {
+          "matched_slots": 10,
+          "control_minus_reference": -9.263068327483746
+        },
+        "LEsoil": {
+          "matched_slots": 10,
+          "control_minus_reference": -1.6972682208846614
+        },
+        "LEliq": {
+          "matched_slots": 10,
+          "control_minus_reference": 0.0
+        }
+      },
+      "wg_only": {
+        "T15_K": {
+          "matched_slots": 10,
+          "control_minus_reference": 0.10034065890237684
+        },
+        "H": {
+          "matched_slots": 10,
+          "control_minus_reference": -0.6520464255186766
+        },
+        "LE": {
+          "matched_slots": 10,
+          "control_minus_reference": -0.006758915982202751
+        },
+        "LEveg": {
+          "matched_slots": 10,
+          "control_minus_reference": -0.0064598756874664435
+        },
+        "LEsoil": {
+          "matched_slots": 10,
+          "control_minus_reference": -0.00029904029473604155
+        },
+        "LEliq": {
+          "matched_slots": 10,
+          "control_minus_reference": 0.0
+        }
+      },
+      "w2_only": {
+        "T15_K": {
+          "matched_slots": 10,
+          "control_minus_reference": 0.1257615319981767
+        },
+        "H": {
+          "matched_slots": 10,
+          "control_minus_reference": 12.436765209484202
+        },
+        "LE": {
+          "matched_slots": 10,
+          "control_minus_reference": -10.950798031490743
+        },
+        "LEveg": {
+          "matched_slots": 10,
+          "control_minus_reference": -9.254320893423163
+        },
+        "LEsoil": {
+          "matched_slots": 10,
+          "control_minus_reference": -1.6964771380675798
+        },
+        "LEliq": {
+          "matched_slots": 10,
+          "control_minus_reference": 0.0
+        }
+      },
+      "robust20_only": {
+        "T15_K": {
+          "matched_slots": 10,
+          "control_minus_reference": 0.0642828377971
+        },
+        "H": {
+          "matched_slots": 10,
+          "control_minus_reference": 6.392194468631004
+        },
+        "LE": {
+          "matched_slots": 10,
+          "control_minus_reference": -5.525239875877722
+        },
+        "LEveg": {
+          "matched_slots": 10,
+          "control_minus_reference": -4.738539167903394
+        },
+        "LEsoil": {
+          "matched_slots": 10,
+          "control_minus_reference": -0.7867007079743289
+        },
+        "LEliq": {
+          "matched_slots": 10,
+          "control_minus_reference": 0.0
+        }
+      }
+    },
+    "control_skill_diagnostics": {
+      "T15_K": {
+        "matched_slots": 10,
+        "bias": -0.5423666486875447,
+        "rmse": 0.8749620851837023,
+        "correlation": 0.9983931923331713
+      },
+      "H": {
+        "matched_slots": 10,
+        "bias": 128.2941359675424,
+        "rmse": 136.62977207786213,
+        "correlation": 0.5638127508497879
+      },
+      "LE": {
+        "matched_slots": 10,
+        "bias": -44.41135502988261,
+        "rmse": 51.81010663928268,
+        "correlation": 0.126081961294686
+      }
+    },
+    "config": {
+      "runtime": 28800,
+      "dt": 60,
+      "sw_ml": true,
+      "sw_shearwe": false,
+      "sw_fixft": false,
+      "h": 447.7560653750136,
+      "Ps": 98447.0,
+      "divU": 4.15549357828122e-06,
+      "fc": 9.361802255723231e-05,
+      "theta": 307.09175327393694,
+      "dtheta": 0.5641125701275769,
+      "gammatheta": 0.00469931579975436,
+      "advtheta": 0.0,
+      "beta": 0.2,
+      "wtheta": 0.1,
+      "q": 0.008239786140620708,
+      "dq": -0.0014155736471065852,
+      "gammaq": -2.777425982755373e-06,
+      "advq": 0.0,
+      "wq": 0.0001,
+      "CO2": 422.0,
+      "dCO2": -44.0,
+      "gammaCO2": 0.0,
+      "advCO2": 0.0,
+      "wCO2": 0.0,
+      "sw_wind": false,
+      "u": -2.650355339050293,
+      "du": -1.0322549643898271,
+      "gammau": -0.0031363301115662928,
+      "advu": 0.0,
+      "v": -0.2752847671508789,
+      "dv": 0.3886612399132974,
+      "gammav": 0.004118175197180317,
+      "advv": 0.0,
+      "sw_sl": true,
+      "ustar": 0.3,
+      "z0m": 0.87,
+      "z0h": 0.087,
+      "Cm": null,
+      "Cs": null,
+      "L": null,
+      "Rib": null,
+      "sw_rad": true,
+      "lat": 39.934592,
+      "lon": -5.775881,
+      "doy": 195,
+      "tstart": 8,
+      "cc": 0.0,
+      "Q": 400.0,
+      "dFz": 0.0,
+      "sw_ls": true,
+      "ls_type": "js",
+      "wg": 0.0859099999999999,
+      "w2": 0.09937874999999997,
+      "Tsoil": 302.947,
+      "T2": 304.65,
+      "a": 0.219,
+      "b": 4.9,
+      "p": 4.0,
+      "CGsat": 3.56e-06,
+      "wsat": 0.38,
+      "wfc": 0.22,
+      "wwilt": 0.08,
+      "C1sat": 0.132,
+      "C2ref": 1.8,
+      "c_beta": null,
+      "LAI": 0.4,
+      "gD": 0.0,
+      "rsmin": 110.0,
+      "rssoilmin": 50.0,
+      "alpha": 0.25,
+      "Ts": 307.02712763617916,
+      "cveg": 0.2,
+      "Wmax": 0.0002,
+      "Wl": 0.0,
+      "Lambda": 5.9,
+      "c3c4": "c3",
+      "sw_cu": false,
+      "dz_h": 150.0,
+      "sw_lit": true,
+      "sw_ac": null,
+      "sw_ap": true,
+      "sp": 98447.0,
+      "air_ap_sha256": "e7f420c856d663906b5cb492462355bec2cd717fa5451b40f32f9dda20df7728"
+    }
+  },
+  "sweep": {
+    "config": {
+      "status": "exploratory_placeholder_grid",
+      "note": "Not the G8 adjudication grid. G8 still requires site-supported, texture-consistent bounds. These values bracket the preregistered pilot baseline so that the parameter dependence of the first event pair is visible from the first run.",
+      "baseline": {
+        "wwilt": 0.08,
+        "wfc": 0.22,
+        "wsat": 0.38
+      },
+      "grid": {
+        "wwilt": [
+          0.06,
+          0.07,
+          0.08,
+          0.09
+        ],
+        "wfc": [
+          0.18,
+          0.22,
+          0.26
+        ],
+        "wsat": [
+          0.38
+        ]
+      },
+      "variants": {
+        "full": "wg from 5 cm reference, w2 from 10-30 cm reference (preregistered intervention)",
+        "wg_only": "wg from 5 cm reference, w2 observed",
+        "w2_only": "wg observed, w2 from 10-30 cm reference",
+        "robust20_only": "wg observed, w2 recomputed with only the 20 cm channel replaced by its reference"
+      }
+    },
+    "n_parameter_sets": 12,
+    "sign_and_range": {
+      "full": {
+        "dT15_K": {
+          "n_parameter_sets": 12,
+          "min": 0.1954303067995852,
+          "max": 0.2655681182779574,
+          "sign_stable": true
+        },
+        "dH": {
+          "n_parameter_sets": 12,
+          "min": 8.69894043738048,
+          "max": 17.221041894647204,
+          "sign_stable": true
+        },
+        "dLE": {
+          "n_parameter_sets": 12,
+          "min": -17.583631450924695,
+          "max": -7.185550202237427,
+          "sign_stable": true
+        }
+      },
+      "robust20_only": {
+        "dT15_K": {
+          "n_parameter_sets": 12,
+          "min": 0.04806134028227689,
+          "max": 0.08138530744725472,
+          "sign_stable": true
+        },
+        "dH": {
+          "n_parameter_sets": 12,
+          "min": 4.853098794477285,
+          "max": 8.198704057850694,
+          "sign_stable": true
+        },
+        "dLE": {
+          "n_parameter_sets": 12,
+          "min": -7.754359814979411,
+          "max": -3.6363726648197714,
+          "sign_stable": true
+        }
+      },
+      "w2_only": {
+        "dT15_K": {
+          "n_parameter_sets": 12,
+          "min": 0.09332397035557846,
+          "max": 0.16371127795364374,
+          "sign_stable": true
+        },
+        "dH": {
+          "n_parameter_sets": 12,
+          "min": 9.37389226191416,
+          "max": 17.06805466886301,
+          "sign_stable": true
+        },
+        "dLE": {
+          "n_parameter_sets": 12,
+          "min": -16.61113213168831,
+          "max": -7.1773776538967455,
+          "sign_stable": true
+        }
+      },
+      "wg_only": {
+        "dT15_K": {
+          "n_parameter_sets": 12,
+          "min": 0.08926500415934698,
+          "max": 0.1093787389671661,
+          "sign_stable": true
+        },
+        "dH": {
+          "n_parameter_sets": 12,
+          "min": -0.762998620566026,
+          "max": 0.17759324453479053,
+          "sign_stable": false
+        },
+        "dLE": {
+          "n_parameter_sets": 12,
+          "min": -0.8798771215126164,
+          "max": -0.005889982632249868,
+          "sign_stable": true
+        }
+      }
+    },
+    "table": "sweep.csv"
+  },
+  "forcing_sha256": {
+    "2022-07_pressure.nc": "0e9a87aaec4335d4b1b713ff19f5ea39f23b10ff11efe188f4a23e521994e8bf",
+    "2022-07_single.nc": "363b2bd9ca2acc7e06d52e66ae59df0c2fd2a2f588f93a7c5499d0d13740f664",
+    "EUF_ES-LM2_FLUXNET_2014-2024_v1.3_r1.zip": "0a059ed6209068ede8618c6048c11ed414aa797ccdb0a566ada6b44282aafecd",
+    "morning_soil.csv": "b503c211a8c0fbf9bce738073c9a87ac18253776277e6a385132ebb70edcd0b2"
+  },
+  "code_sha256": {
+    "pilot_pair.py": "c7c2989eb7610f6c7700e14a9cafd8722d66f65885eba88f0d2c46f3908a4427",
+    "fetch_profiles.py": "cb0519e6b5aa80723f1decc84a2845436bcf6ae3c78694b1186e3978e42b8311",
+    "pilot_sweep.json": "2c1e21792d5fae13cfd8971bd282d3f0cc989aa9c1e160be7e1c7ec67809bca8"
+  },
+  "core_sha256": "195ebc29f91b781414f5c5b6e225109115baa4d50e0a1e334728cf2fedf7c33e",
+  "interpretation": "Daily reset excludes atmospheric carry-over except through the ERA5 morning column. Prescribed w2 represents only the sampled 10-30 cm interval. The parameter grid is an exploratory placeholder, not the G8 adjudication range. Height operator and hydraulic parameters require validation. G2 and G4-G8 have not been adjudicated."
+}

@@ -1,0 +1,115 @@
+{
+  "run_status": "exploratory_unverified_event_pair",
+  "decision": "refuse",
+  "failed_gates": [
+    "G5"
+  ],
+  "pending_gates": [
+    "G2",
+    "G3",
+    "G6",
+    "G7",
+    "G8"
+  ],
+  "gates": {
+    "G1": {
+      "verdict": "pass",
+      "note": "energy closure asserted inside every simulated member (< 1e-5 W m-2)"
+    },
+    "G2": {
+      "verdict": "not_evaluated"
+    },
+    "G3": {
+      "verdict": "not_evaluated"
+    },
+    "G4": {
+      "n": 10,
+      "bias_K": 0.47101909472550574,
+      "rmse_K": 0.6301783613197254,
+      "thresholds": {
+        "bias": 1.0,
+        "rmse": 2.0
+      },
+      "verdict": "pass"
+    },
+    "G5": {
+      "thresholds": {
+        "min_flux_correlation_each": 0.6,
+        "max_abs_relative_bias_each": 0.3,
+        "min_abs_observed_mean_W_m2": 20.0
+      },
+      "measured": {
+        "H": {
+          "n": 10,
+          "mean_model": 393.13542355197796,
+          "mean_obs": 317.5355,
+          "bias": 75.59992355197802,
+          "relative_bias": 0.23808337509342425,
+          "correlation": 0.8264312965514593,
+          "verdict": "pass",
+          "failed": []
+        },
+        "LE": {
+          "n": 7,
+          "mean_model": 11.836401302592828,
+          "mean_obs": 43.886142857142865,
+          "bias": -32.04974155455003,
+          "relative_bias": -0.730292968759583,
+          "correlation": 0.12184417426458012,
+          "verdict": "fail",
+          "failed": [
+            "correlation",
+            "relative_bias"
+          ]
+        },
+        "verdict": "fail"
+      },
+      "bowen_closed": {
+        "H": {
+          "n": 7,
+          "mean_model": 393.1725771364769,
+          "mean_obs": 369.04820438013866,
+          "bias": 24.124372756338214,
+          "relative_bias": 0.06536916443438069,
+          "correlation": 0.9788089988107428,
+          "verdict": "pass",
+          "failed": []
+        },
+        "LE": {
+          "n": 7,
+          "mean_model": 11.836401302592828,
+          "mean_obs": 53.382395619861335,
+          "bias": -41.54599431726852,
+          "relative_bias": -0.7782714476345272,
+          "correlation": 0.2801732293370957,
+          "verdict": "fail",
+          "failed": [
+            "correlation",
+            "relative_bias"
+          ]
+        },
+        "verdict": "fail"
+      },
+      "closure_factor": {
+        "n": 7,
+        "median": 1.2134172527060691
+      },
+      "verdict": "fail"
+    },
+    "G6": {
+      "verdict": "not_evaluated"
+    },
+    "G7": {
+      "verdict": "not_evaluated"
+    },
+    "G8": {
+      "verdict": "not_evaluated"
+    }
+  },
+  "withheld_effect": {
+    "dT15_K": 0.25582937909670705,
+    "sweep_min": 0.22336369569897557,
+    "sweep_max": 0.29763127129367034
+  },
+  "thresholds_source": "configs/gates.yaml (protocol-v1)"
+}

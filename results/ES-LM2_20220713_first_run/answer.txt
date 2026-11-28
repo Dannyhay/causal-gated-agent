@@ -1,0 +1,6 @@
+I cannot give a reliable answer to this question for 13 July 2022 at ES-LM2.
+The model reproduces the observed afternoon air temperature at 15 m (bias 0.47 K, RMSE 0.63 K over 10 half-hours), so the temperature check (G4) passes.
+But it splits the surface energy wrongly. Sensible heat is 393 W m-2 against 318 W m-2 measured (24 %), and evaporation is 12 W m-2 against 44 W m-2 (-73 %, correlation 0.12). The flux check (G5) fails with measured fluxes and with fluxes corrected for the tower's energy-balance gap.
+A model that gets temperature right with the wrong partition can give the wrong answer to a soil-moisture question, so its estimate is withheld.
+Withheld model estimate (not an answer): 0.26 K (0.22 to 0.30 K across the soil-parameter sweep).
+Not yet evaluated: G2, G3, G6, G7, G8.

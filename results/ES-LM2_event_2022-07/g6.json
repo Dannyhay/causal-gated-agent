@@ -1,0 +1,683 @@
+{
+  "gate": "G6",
+  "verdict": "inconclusive",
+  "probe_metadata": {
+    "SWC_F_MDS_1": {
+      "model": "SWC-Other",
+      "locations": "4",
+      "height_m": "-0.05"
+    },
+    "SWC_F_MDS_2": {
+      "model": "SWC-Other",
+      "locations": "4",
+      "height_m": "-0.1"
+    },
+    "SWC_F_MDS_3": {
+      "model": "SWC-Other",
+      "locations": "4",
+      "height_m": "-0.2"
+    },
+    "SWC_F_MDS_4": {
+      "model": "SWC-Other",
+      "locations": "4",
+      "height_m": "-0.3"
+    }
+  },
+  "repeatability": null,
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 0,
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  },
+  "prior_min_years": 3,
+  "days": [
+    {
+      "day": "2022-07-13",
+      "common_years": [
+        2015,
+        2016,
+        2017,
+        2019
+      ],
+      "n_common_years": 4,
+      "resolved": true,
+      "layers": {
+        "5 cm": {
+          "obs": 0.086005,
+          "reference": 0.10612916666666666,
+          "anomaly": -0.020124166666666665,
+          "boot95": [
+            0.08466166666666668,
+            0.16962
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08466166666666668,
+            0.16962
+          ],
+          "loo_median_range": [
+            0.087725,
+            0.12453333333333333
+          ]
+        },
+        "10 cm": {
+          "obs": 0.05901666666666666,
+          "reference": 0.08792583333333334,
+          "anomaly": -0.02890916666666668,
+          "boot95": [
+            0.06882166666666667,
+            0.150755
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.06882166666666667,
+            0.150755
+          ],
+          "loo_median_range": [
+            0.07341833333333334,
+            0.10243333333333333
+          ]
+        },
+        "20 cm": {
+          "obs": 0.11708333333333334,
+          "reference": 0.13505083333333334,
+          "anomaly": -0.017967499999999997,
+          "boot95": [
+            0.120685,
+            0.161575
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.120685,
+            0.161575
+          ],
+          "loo_median_range": [
+            0.13113166666666667,
+            0.13897
+          ]
+        },
+        "30 cm": {
+          "obs": 0.104255,
+          "reference": 0.11239666666666667,
+          "anomaly": -0.008141666666666672,
+          "boot95": [
+            0.10513,
+            0.12544166666666667
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10513,
+            0.12544166666666667
+          ],
+          "loo_median_range": [
+            0.10754333333333334,
+            0.11725
+          ]
+        }
+      },
+      "model_layers": {
+        "wg": {
+          "obs": 0.086005,
+          "reference": 0.10612916666666666,
+          "anomaly": -0.020124166666666665,
+          "boot95": [
+            0.08466166666666668,
+            0.16962
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08466166666666668,
+            0.16962
+          ],
+          "loo_median_range": [
+            0.087725,
+            0.12453333333333333
+          ]
+        },
+        "w2": {
+          "obs": 0.09935958333333333,
+          "reference": 0.11863,
+          "anomaly": -0.019270416666666665,
+          "boot95": [
+            0.10383041666666666,
+            0.14778875
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10383041666666666,
+            0.14778875
+          ],
+          "loo_median_range": [
+            0.11806,
+            0.1192
+          ]
+        }
+      },
+      "note": "w2 reference is the median of yearly trapezoids; it can differ slightly from the trapezoid of per-depth medians used by the pilot",
+      "layers_outside_reference_interval": [
+        "w2"
+      ],
+      "verdict": "inconclusive",
+      "reason": "same-probe repeatability not documented"
+    },
+    {
+      "day": "2022-07-14",
+      "common_years": [
+        2015,
+        2016,
+        2017,
+        2019
+      ],
+      "n_common_years": 4,
+      "resolved": true,
+      "layers": {
+        "5 cm": {
+          "obs": 0.08590999999999999,
+          "reference": 0.103475,
+          "anomaly": -0.01756500000000001,
+          "boot95": [
+            0.08413,
+            0.16251000000000002
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08413,
+            0.16251000000000002
+          ],
+          "loo_median_range": [
+            0.087725,
+            0.119225
+          ]
+        },
+        "10 cm": {
+          "obs": 0.058881666666666665,
+          "reference": 0.08589916666666667,
+          "anomaly": -0.0270175,
+          "boot95": [
+            0.06882166666666667,
+            0.14285666666666666
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.06882166666666667,
+            0.14285666666666666
+          ],
+          "loo_median_range": [
+            0.072175,
+            0.09962333333333334
+          ]
+        },
+        "20 cm": {
+          "obs": 0.11718500000000001,
+          "reference": 0.13479833333333333,
+          "anomaly": -0.017613333333333314,
+          "boot95": [
+            0.12073166666666665,
+            0.15713833333333332
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.12073166666666665,
+            0.15713833333333332
+          ],
+          "loo_median_range": [
+            0.13113166666666667,
+            0.13846499999999998
+          ]
+        },
+        "30 cm": {
+          "obs": 0.10426333333333333,
+          "reference": 0.1112525,
+          "anomaly": -0.006989166666666671,
+          "boot95": [
+            0.10513333333333334,
+            0.12469
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10513333333333334,
+            0.12469
+          ],
+          "loo_median_range": [
+            0.107445,
+            0.11506
+          ]
+        }
+      },
+      "model_layers": {
+        "wg": {
+          "obs": 0.08590999999999999,
+          "reference": 0.103475,
+          "anomaly": -0.01756500000000001,
+          "boot95": [
+            0.08413,
+            0.16251000000000002
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08413,
+            0.16251000000000002
+          ],
+          "loo_median_range": [
+            0.087725,
+            0.119225
+          ]
+        },
+        "w2": {
+          "obs": 0.09937875,
+          "reference": 0.11789083333333333,
+          "anomaly": -0.018512083333333332,
+          "boot95": [
+            0.10385458333333333,
+            0.14304833333333333
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10385458333333333,
+            0.14304833333333333
+          ],
+          "loo_median_range": [
+            0.11733291666666668,
+            0.11844874999999999
+          ]
+        }
+      },
+      "note": "w2 reference is the median of yearly trapezoids; it can differ slightly from the trapezoid of per-depth medians used by the pilot",
+      "layers_outside_reference_interval": [
+        "w2"
+      ],
+      "verdict": "inconclusive",
+      "reason": "same-probe repeatability not documented"
+    },
+    {
+      "day": "2022-07-15",
+      "common_years": [
+        2015,
+        2016,
+        2017,
+        2019
+      ],
+      "n_common_years": 4,
+      "resolved": true,
+      "layers": {
+        "5 cm": {
+          "obs": 0.08595000000000001,
+          "reference": 0.099865,
+          "anomaly": -0.013914999999999983,
+          "boot95": [
+            0.08347666666666667,
+            0.15509
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08347666666666667,
+            0.15509
+          ],
+          "loo_median_range": [
+            0.08558,
+            0.11414999999999999
+          ]
+        },
+        "10 cm": {
+          "obs": 0.058820000000000004,
+          "reference": 0.08394666666666667,
+          "anomaly": -0.025126666666666665,
+          "boot95": [
+            0.06852,
+            0.13452166666666665
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.06852,
+            0.13452166666666665
+          ],
+          "loo_median_range": [
+            0.07088666666666665,
+            0.09700666666666667
+          ]
+        },
+        "20 cm": {
+          "obs": 0.11741333333333336,
+          "reference": 0.13473083333333336,
+          "anomaly": -0.0173175,
+          "boot95": [
+            0.12140166666666667,
+            0.15169
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.12140166666666667,
+            0.15169
+          ],
+          "loo_median_range": [
+            0.13113166666666667,
+            0.13833
+          ]
+        },
+        "30 cm": {
+          "obs": 0.10444333333333333,
+          "reference": 0.11016333333333334,
+          "anomaly": -0.005720000000000003,
+          "boot95": [
+            0.10559666666666667,
+            0.12402333333333333
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10559666666666667,
+            0.12402333333333333
+          ],
+          "loo_median_range": [
+            0.107445,
+            0.11288166666666667
+          ]
+        }
+      },
+      "model_layers": {
+        "wg": {
+          "obs": 0.08595000000000001,
+          "reference": 0.099865,
+          "anomaly": -0.013914999999999983,
+          "boot95": [
+            0.08347666666666667,
+            0.15509
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08347666666666667,
+            0.15509
+          ],
+          "loo_median_range": [
+            0.08558,
+            0.11414999999999999
+          ]
+        },
+        "w2": {
+          "obs": 0.09952250000000001,
+          "reference": 0.117285625,
+          "anomaly": -0.01776312499999999,
+          "boot95": [
+            0.10423,
+            0.13769583333333332
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10423,
+            0.13769583333333332
+          ],
+          "loo_median_range": [
+            0.11667875000000001,
+            0.1178925
+          ]
+        }
+      },
+      "note": "w2 reference is the median of yearly trapezoids; it can differ slightly from the trapezoid of per-depth medians used by the pilot",
+      "layers_outside_reference_interval": [
+        "w2"
+      ],
+      "verdict": "inconclusive",
+      "reason": "same-probe repeatability not documented"
+    },
+    {
+      "day": "2022-07-16",
+      "common_years": [
+        2015,
+        2016,
+        2017,
+        2019
+      ],
+      "n_common_years": 4,
+      "resolved": true,
+      "layers": {
+        "5 cm": {
+          "obs": 0.08522333333333335,
+          "reference": 0.09622,
+          "anomaly": -0.010996666666666655,
+          "boot95": [
+            0.08327333333333334,
+            0.14947666666666667
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08327333333333334,
+            0.14947666666666667
+          ],
+          "loo_median_range": [
+            0.083415,
+            0.10902500000000001
+          ]
+        },
+        "10 cm": {
+          "obs": 0.05793,
+          "reference": 0.08228083333333333,
+          "anomaly": -0.02435083333333333,
+          "boot95": [
+            0.06770166666666667,
+            0.12864333333333333
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.06770166666666667,
+            0.12864333333333333
+          ],
+          "loo_median_range": [
+            0.07051333333333333,
+            0.09404833333333334
+          ]
+        },
+        "20 cm": {
+          "obs": 0.11658999999999999,
+          "reference": 0.13447583333333335,
+          "anomaly": -0.017885833333333365,
+          "boot95": [
+            0.12162166666666666,
+            0.14785833333333334
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.12162166666666666,
+            0.14785833333333334
+          ],
+          "loo_median_range": [
+            0.13113166666666667,
+            0.13782000000000003
+          ]
+        },
+        "30 cm": {
+          "obs": 0.10398833333333334,
+          "reference": 0.10937250000000001,
+          "anomaly": -0.005384166666666676,
+          "boot95": [
+            0.10560833333333333,
+            0.12395333333333333
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10560833333333333,
+            0.12395333333333333
+          ],
+          "loo_median_range": [
+            0.107445,
+            0.11130000000000001
+          ]
+        }
+      },
+      "model_layers": {
+        "wg": {
+          "obs": 0.08522333333333335,
+          "reference": 0.09622,
+          "anomaly": -0.010996666666666655,
+          "boot95": [
+            0.08327333333333334,
+            0.14947666666666667
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08327333333333334,
+            0.14947666666666667
+          ],
+          "loo_median_range": [
+            0.083415,
+            0.10902500000000001
+          ]
+        },
+        "w2": {
+          "obs": 0.09877458333333333,
+          "reference": 0.11673291666666667,
+          "anomaly": -0.01795833333333334,
+          "boot95": [
+            0.10413833333333333,
+            0.133915
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10413833333333333,
+            0.133915
+          ],
+          "loo_median_range": [
+            0.11593916666666668,
+            0.11752666666666667
+          ]
+        }
+      },
+      "note": "w2 reference is the median of yearly trapezoids; it can differ slightly from the trapezoid of per-depth medians used by the pilot",
+      "layers_outside_reference_interval": [
+        "w2"
+      ],
+      "verdict": "inconclusive",
+      "reason": "same-probe repeatability not documented"
+    },
+    {
+      "day": "2022-07-17",
+      "common_years": [
+        2015,
+        2016,
+        2017,
+        2019
+      ],
+      "n_common_years": 4,
+      "resolved": true,
+      "layers": {
+        "5 cm": {
+          "obs": 0.08506833333333334,
+          "reference": 0.0941075,
+          "anomaly": -0.009039166666666654,
+          "boot95": [
+            0.08130166666666666,
+            0.14366166666666666
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08130166666666666,
+            0.14366166666666666
+          ],
+          "loo_median_range": [
+            0.082895,
+            0.10532
+          ]
+        },
+        "10 cm": {
+          "obs": 0.05747666666666666,
+          "reference": 0.08072083333333334,
+          "anomaly": -0.023244166666666677,
+          "boot95": [
+            0.06673,
+            0.12318833333333332
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.06673,
+            0.12318833333333332
+          ],
+          "loo_median_range": [
+            0.06902333333333334,
+            0.09241833333333334
+          ]
+        },
+        "20 cm": {
+          "obs": 0.11600999999999999,
+          "reference": 0.13428,
+          "anomaly": -0.018270000000000022,
+          "boot95": [
+            0.12191666666666669,
+            0.14447000000000002
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.12191666666666669,
+            0.14447000000000002
+          ],
+          "loo_median_range": [
+            0.13139,
+            0.13717000000000001
+          ]
+        },
+        "30 cm": {
+          "obs": 0.10359666666666667,
+          "reference": 0.10867166666666667,
+          "anomaly": -0.005074999999999996,
+          "boot95": [
+            0.10583333333333333,
+            0.12311
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10583333333333333,
+            0.12311
+          ],
+          "loo_median_range": [
+            0.107445,
+            0.10989833333333332
+          ]
+        }
+      },
+      "model_layers": {
+        "wg": {
+          "obs": 0.08506833333333334,
+          "reference": 0.0941075,
+          "anomaly": -0.009039166666666654,
+          "boot95": [
+            0.08130166666666666,
+            0.14366166666666666
+          ],
+          "outside_reference_interval": false,
+          "interannual_range": [
+            0.08130166666666666,
+            0.14366166666666666
+          ],
+          "loo_median_range": [
+            0.082895,
+            0.10532
+          ]
+        },
+        "w2": {
+          "obs": 0.09827333333333332,
+          "reference": 0.11613958333333334,
+          "anomaly": -0.017866250000000014,
+          "boot95": [
+            0.10409916666666667,
+            0.13050666666666666
+          ],
+          "outside_reference_interval": true,
+          "interannual_range": [
+            0.10409916666666667,
+            0.13050666666666666
+          ],
+          "loo_median_range": [
+            0.11566083333333334,
+            0.11661833333333334
+          ]
+        }
+      },
+      "note": "w2 reference is the median of yearly trapezoids; it can differ slightly from the trapezoid of per-depth medians used by the pilot",
+      "layers_outside_reference_interval": [
+        "w2"
+      ],
+      "verdict": "inconclusive",
+      "reason": "same-probe repeatability not documented"
+    }
+  ]
+}
