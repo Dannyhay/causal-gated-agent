@@ -1,28 +1,88 @@
-# Majadas verification-gated prototype
+# causal-gated-agent
 
-See [CURRENT.md](CURRENT.md) for the active protocol, common-year reference rule and retrieval commands. MILESTONE.md records the preceding freeze. The material below documents the earlier ES-LM2 feasibility audit.
+**A verification-gated workflow for land–atmosphere questions: it runs a process model and refuses to report a result that fails a physics or observation check.**
 
-# LIST verification-gated prototype • first working milestone
+Status: prototype, in development (November 2026). The deterministic pipeline runs end to end on real data. The LLM layers (question → spec, and the written reply) are not built yet.
 
-## Replay
+## What it does
 
-Use Python 3.11, pandas 3.0.5 and NumPy 2.4.6 (tested). Supply the original ES-LM2 FLUXNET archive and the existing CLASS_Local_Package installation. Both are external inputs.
+A question such as *"How did soil moisture amplify the 2022 heatwave at ES-LM2 (Majadas de Tiétar)?"* becomes a typed experiment. CLASS4GL is run with the observed soil state and with a climatological reference. Deterministic gates then compare the control run with the flux tower. The effect is released only if every mandatory gate passes; otherwise the system withholds it or refuses, and says why.
 
-    python event_audit.py /path/to/EUF_ES-LM2_FLUXNET_2014-2024_v1.3_r1.zip > audit.json
-    python class_check.py /path/to/CLASS_Local_Package > installation.json
+```mermaid
+flowchart TD
+    Q[Natural-language question] --> P[LLM planner<br/><i>not built yet</i>]
+    P --> S[Experiment spec<br/>frozen protocol, gates.yaml]
+    S --> R[CLASS4GL runs<br/>5 soil states x 12 parameter sets]
+    T[(Tower data<br/>FLUXNET ES-LM2)] --> R
+    E[(ERA5 column<br/>ARCO-ERA5)] --> R
+    R --> G[Deterministic gates<br/>G1-G8]
+    T --> G
+    G --> D{Answer / withhold / refuse}
+    D --> W[Reply with numeric grounding check<br/>template now, LLM writer later]
+```
 
-The JSON snapshots alongside the scripts are the actual outputs of these runs. The archive and model hashes allow comparison on replay.
+Design rules:
+- **The LLM never computes or verifies numbers.** All numbers come from code.
+- **The verifier is not an LLM.** Thresholds are fixed in `configs/gates.yaml`.
+- **Every number in a reply must appear in the gate report** (`score_gates.grounded`), or no reply is written.
+- **Refusal is a first-class output**, scored like answers.
 
-## Observation protocol
+## First result: 2022 heatwave, ES-LM2 (13–17 July)
 
-Use archive start timestamps in site clock time. QC flag 0 selects measured observations for all MDS fields. NETRAD availability uses finite values after removing the missing sentinel. Daily tower Tmax requires at least 44 of 48 measured half-hours. Pool JJA Tmax from earlier summers with at least 80 valid days, then take the 90th percentile. Three or more consecutive valid days strictly above it form an episode. Missing days break a run. Boundary flags record whether the preceding and following days could be classified. Coverage fractions include nights. Daytime paired flux coverage and bias remain to be assessed.
+Four afternoons were simulated (13, 14, 16, 17 July). 15 July was excluded because three afternoon shortwave half-hours are gap-filled and the protocol requires measured radiation.
 
-For each episode's first observable morning, average all six measured values from 06:00 through 08:30. For each sensor, compare with the median of prior-year calendar-week medians (±3 days, at least five complete mornings per year and three eligible years). Reference years can differ by depth. These are descriptive local references. Matched-year sensitivity and measurement uncertainty belong in the perturbation gate before using differences as model inputs.
+| Gate | Result (pooled, 40 half-hours) | Verdict |
+|---|---|---|
+| G4 temperature at 15 m | bias −0.40 K, RMSE 1.17 K | pass |
+| G5 sensible heat | +35 % measured, +10.5 % closure-corrected | — |
+| G5 latent heat | −78 % (r = 0.19) measured, −82 % (r = 0.36) closure-corrected | **fail** |
+| G6 soil contrast | 10–30 cm below the reference interval on 5 of 5 mornings; probe repeatability undocumented | inconclusive |
 
-## Site-specific decisions
+**Decision: refuse.** The model reproduces afternoon air temperature but evaporates about a quarter of what the tower measures, so its estimate of the soil-moisture effect (withheld: +0.21 K mean, 0.13–0.30 K across days and soil parameters) rests on the wrong surface energy partition. A temperature-only check would have released it. Full reply: [`results/ES-LM2_event_2022-07/answer.txt`](results/ES-LM2_event_2022-07/answer.txt); gate details: `gate_report.json` in the same folder.
 
-The archived BIFVARINFO_HH metadata list TA_F_MDS at 15 m and SWC sensors at 5, 10, 20 and 30 cm. A model T2m comparison requires a matched observation or a separately verified height operator. The four probes constrain an observed profile down to 30 cm. Deeper root-zone initialization requires an explicit assumption and sensitivity test.
+## Protocol and timestamps
 
-Use 13–17 July as the primary ES-LM2 daily-run window within the 8–17 July Extremadura heatwave documented by AEMET. The tower cannot establish local onset. Keep 21–24 July as a separate local episode. ES-LM2 is the N+P treatment. ES-LMa is the untreated footprint and ES-LM1 the N treatment. Keep their soil states and flux targets separate. See majadas_coverage.json for the measured-data gap and the neighbouring towers. No 2022 site pressure-level profile was located in the checked local holdings. The collocated local profile file covers 2017. Supplying event-year morning profiles is the next forcing milestone. A daytime CLASS experiment initialized each morning estimates same-day sensitivity conditional on the observed atmospheric state.
+The gates, benchmark questions and reference spec were committed before any event simulation: tag `protocol-v1` (27 Nov 2026, 21:07 CET) and the pre-simulation amendment `protocol-v1.1` (21:16). These are local commit times; the first push to GitHub was later, after results existed, so the public record shows only that the protocol is no later than the push. The protocol files are unchanged since `protocol-v1.1`. Choices made after the freeze are listed in `benchmark/amendment_2026-11-28_DRAFT.md` (post hoc, not yet adopted).
 
-The coupled reference run tests finite outputs, positive layer depth and maximum absolute energy residual below 1e-5 W/m². It does not test site skill. No 2022 counterfactual, seasonal LKIF, LLM benchmark or heat attribution has yet been executed. When comparing observed and simulated LKIF, record the drift coefficient and covariance ratio separately. Equal flow signs can arise from different combinations of these factors. Missing or inconclusive flow estimates leave mechanism agreement unverified.
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `configs/gates.yaml` | frozen gate thresholds |
+| `benchmark/` | questions, reference spec, amendments |
+| `event_audit.py`, `majadas_coverage.py`, `paired_towers.py`, `check_eligibility.py` | observation audits and preflight |
+| `fetch_profiles_arco.py`, `fetch_profiles.py` | ERA5 extraction (ARCO-ERA5, CDS fallback) and validation |
+| `profiles/` | ERA5 3×3-cell extractions for 503 soil-complete JJA mornings, with chunk manifests |
+| `pilot_pair.py`, `test_pilot_pair.py` | CLASS4GL paired runs, soil-parameter sweep, engineering test |
+| `score_gates.py`, `score_g6.py` | gate scoring, decision and grounded reply |
+| `results/` | derived tables and the event run cards, scores and replies |
+| `patches/` | pandas ≥ 2 fix for CLASS4GL `sw_ap` (if your copy lacks it) |
+| `ATMOSPHERE.md`, `SWEEP_AND_ARCO.md`, `JULY13.md` | design notes |
+
+## Running it
+
+Requirements: Python ≥ 3.11 with numpy, pandas, xarray, netCDF4, numcodecs; a CLASS4GL core exposed as `class_core` (`core`, `upstream_example()`); the FLUXNET ES-LM2 archive (not included, see below).
+
+```bash
+python test_pilot_pair.py /path/to/CLASS_package /path/to/EUF_ES-LM2_FLUXNET_2014-2024_v1.3_r1.zip
+./RUN_EVENT.command        # set MAJADAS_CLASS, MAJADAS_ARCHIVE, MAJADAS_PYTHON if paths differ
+```
+
+`RUN_EVENT.command` runs the four event days, scores G6 and the pooled gates, and writes `runs/event_2022-07/answer.txt`.
+
+## Limitations
+
+- One site, one event, one model; the daily reset excludes heat carried over between days.
+- The model's vegetation draws water only from 10–30 cm, while the oaks at Majadas use deeper water; this is the likely cause of the G5 failure.
+- G2, G3, G7 and G8 are not scored yet; the parameter sweep is a placeholder, not site-supported bounds.
+- G6 rests on four reference years and cannot pass without a documented probe repeatability.
+
+## Data and licences
+
+Code: MIT (see `LICENSE`).
+
+Tower data: derived tables in `results/` contain values from the FLUXNET product for ES-LM2, shared under CC-BY-4.0. FLUXNET data products were produced and harmonized by eddy covariance regional networks and data processing centers, including AmeriFlux, ChinaFlux, European Fluxes Database, ICOS, JapanFlux, KoFlux, OzFlux, SAEON, and TERN. These products also include a modified version of ERA5 hourly data provided by the Copernicus Climate Change Service. Site citation for ES-LM2: **[add the DOI from the download metadata]**. The raw FLUXNET archive is not redistributed here; download it from the ICOS Carbon Portal.
+
+ERA5: `profiles/` contains extractions from ERA5 hourly data on pressure and single levels (Hersbach et al. 2020), read from the ARCO-ERA5 store (Carver & Merose 2023). Contains modified Copernicus Climate Change Service information (2026).
+
+CLASS4GL (Wouters et al. 2019) is not included; `patches/` contains a diff against its `model.py`.
