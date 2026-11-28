@@ -102,6 +102,20 @@ class Reply(unittest.TestCase):
         errors, _ = reply.check_and_render(GOOD.replace("G5 fails", "the flux check fails"), REPORT)
         self.assertTrue(any("G5" in e for e in errors))
 
+    def test_bare_percent_is_rounded_not_six_decimals(self):
+        errors, text = reply.check_and_render(
+            "I cannot answer. G5 fails: evaporation is {{gates.G5.measured.LE.relative_bias|%}} off.", REPORT)
+        self.assertEqual(errors, [])
+        self.assertIn("-78%", text)
+
+    def test_quantity_written_as_a_word_is_rejected(self):
+        errors, _ = reply.check_and_render(GOOD + " Six days were excluded.", REPORT)
+        self.assertTrue(any("as words" in e for e in errors))
+
+    def test_gate_names_are_offered_to_the_model(self):
+        v = reply.view(REPORT)
+        self.assertIn("turbulent-flux", v["gate_names"]["G5"])
+
     def test_retry_then_accept(self):
         b = Mock([{"tool_calls": [call("submit_reply", text=GOOD.replace("{{gates.G4.bias_K|.2f}}", "-0.40"))]},
                   {"tool_calls": [call("submit_reply", text=GOOD)]}])

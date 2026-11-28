@@ -23,14 +23,24 @@ PROMPT = ROOT / "prompts/reply_v1.md"
 SLOT = re.compile(r"\{\{\s*([\w.\-]+)\s*\|\s*([^}]*?)\s*\}\}")
 LABELS = re.compile(r"\d{4}-\d{2}-\d{2}|\d{2}:\d{2}|\b[A-Za-z][A-Za-z-]*\d\w*|15 m|10-30 cm|95 %|W m-2")
 NO_ANSWER = ("cannot", "can't", "not able", "no reliable", "not releasing", "not give", "withhold", "refuse")
+WORD_NUMBERS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve", "dozen", "twenty", "thirty", "forty", "fifty", "hundred")
 MAX_ATTEMPTS = 3
+
+
+GATE_NAMES = dict(G1="model energy-balance closure", G2="model soil-water budget", G3="physical bounds",
+                  G4="observed temperature skill at the tower height", G5="observed turbulent-flux skill (H and LE)",
+                  G6="counterfactual soil-moisture contrast against the reference years",
+                  G7="causal consistency of the soil-temperature response (information flow)",
+                  G8="robustness across soil-parameter scenarios")
 
 
 def view(report):
     """Compact subset of the report shown to the LLM (same paths as the full report)."""
     g = report["gates"]
     flux = lambda d: {k: d[k] for k in ("n", "mean_model", "mean_obs", "bias", "relative_bias", "correlation", "verdict") if k in d}
-    v = dict(decision=report["decision"], failed_gates=report["failed_gates"], pending_gates=report["pending_gates"],
+    v = dict(decision=report["decision"], gate_names=GATE_NAMES,
+             failed_gates=report["failed_gates"], pending_gates=report["pending_gates"],
              event_days=report["event_days"], excluded_days=report["excluded_days"],
              gates=dict(G4={k: g["G4"][k] for k in ("n", "bias_K", "rmse_K", "verdict")},
                         G5=dict(verdict=g["G5"]["verdict"],
@@ -59,6 +69,8 @@ def check_and_render(text, report):
         out.append(text[pos:m.start()])
         pos = m.end()
         path, fmt = m.group(1), m.group(2)
+        if fmt in ("%", "f", ""):          # bare specs print six decimals; round sensibly instead
+            fmt = ".0%" if fmt == "%" else ".2f"
         try:
             val = lookup(report, path)
             if isinstance(val, bool) or not isinstance(val, (int, float)):
@@ -69,9 +81,15 @@ def check_and_render(text, report):
         except (TypeError, ValueError):
             errors.append(f"placeholder is not a number or has a bad format: {{{{{path}|{fmt}}}}}")
     out.append(text[pos:])
-    bare = re.findall(r"\d+(?:\.\d+)?", LABELS.sub(" ", SLOT.sub(" ", text)))
+    prose_only = LABELS.sub(" ", SLOT.sub(" ", text))
+    bare = re.findall(r"\d+(?:\.\d+)?", prose_only)
     if bare:
         errors.append(f"bare numbers typed outside placeholders: {sorted(set(bare))}")
+    # A quantity spelled as a word is still a quantity, and is not checked against the report.
+    spelled = [w for w in WORD_NUMBERS if re.search(rf"\b{w}s?\b", prose_only, re.I)]
+    if spelled:
+        errors.append(f"quantities written as words, which cannot be checked against the report: {spelled}; "
+                      f"use a placeholder or rephrase without the count")
     decision = report["decision"]
     sentences = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
     if decision != "answer":

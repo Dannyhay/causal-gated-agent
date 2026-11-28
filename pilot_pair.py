@@ -180,12 +180,26 @@ def simulate(package, atmosphere, init, bins, soil, soil_parameters, profile=Non
     if x.sw_ap:
         x.air_ap=profile.copy(deep=True)   # CLASS4GL edits its profile while integrating
     model=TowerModel(x)
-    with open(os.devnull,"w") as quiet, contextlib.redirect_stdout(quiet), warnings.catch_warnings():
+    with open(os.devnull,"w") as quiet, contextlib.redirect_stdout(quiet), warnings.catch_warnings(record=True) as caught:
         # Under pandas copy-on-write, CLASS4GL's chained assignments in sw_ap silently do nothing.
         # Make that an error so an unpatched core cannot run with a profile it is not updating.
+        warnings.simplefilter("always")
         if hasattr(pd.errors,"ChainedAssignmentError"):
             warnings.simplefilter("error",pd.errors.ChainedAssignmentError)
         model.run()
+    # CLASS4GL rewrites the free-tropospheric profile when it is steeper than gammatheta_lower_limit, and
+    # disables entrainment when the inversion would collapse. Both change what the run represents, so count them.
+    notes = {}
+    for w in caught:
+        text = str(w.message)
+        for key, probe in (("profile_too_steep","Temperature profile was too steep"),
+                           ("entrainment_disabled","entrainment"),
+                           ("timestep_limited","limiting the timestep")):
+            if probe in text:
+                notes[key] = notes.get(key, 0) + 1
+                break
+        else:
+            notes.setdefault("other", []).append(text[:160]) if isinstance(notes.get("other"), list) else notes.update(other=[text[:160]])
     if x.sw_ap and not (getattr(model,"sw_ap",False) and hasattr(model,"air_ap")):
         raise ValueError("CLASS core did not activate the air-profile mode")
     o=model.out
@@ -210,6 +224,7 @@ def simulate(package, atmosphere, init, bins, soil, soil_parameters, profile=Non
     out["T15_K"]=theta15*(p15/x.Ps)**KAPPA
     out.loc[0.1*out.h<eff_z,"T15_K"]=np.nan
     inputs={k:v for k,v in vars(x).items() if k!="air_ap"}
+    inputs["numerical_notes"]=notes
     if x.sw_ap:
         inputs["air_ap_sha256"]=hashlib.sha256(pd.util.hash_pandas_object(profile,index=True).values.tobytes()).hexdigest()
     return out,inputs
@@ -338,6 +353,11 @@ def run(package,archive,profiles,destination,fixture=False,sweep_file=SWEEP,mode
         card=dict(event_day=str(day.date()),status="synthetic_atmosphere_engineering_test" if fixture else "exploratory_unverified_event_pair",
                   atmospheric_initialization=atmosphere,atmosphere_setup=dict(atmos_diag,station_pressure_column=init.attrs["PA_source"]),soil=soil,changed_inputs={k:sorted(v) for k,v in expected.items()},
                   preregistered_baseline=baseline_card,
+                  numerical_notes=dict(baseline_control=baseline_card["config"].get("numerical_notes"),
+                      note="CLASS4GL counts: profile_too_steep = timesteps where it averaged away part of the ERA5 "
+                           "free-tropospheric profile (its gammatheta floor); entrainment_disabled / timestep_limited "
+                           "= timesteps where the inversion would have collapsed. Non-zero counts mean the run no "
+                           "longer carries the full initial profile."),
                   sweep=dict(config=config,n_parameter_sets=int(table[["wwilt","wfc","wsat"]].drop_duplicates().shape[0]),
                              sign_and_range=stability,table="sweep.csv"),
                   forcing_sha256={p.name:digest(p) for p in [*files,archive,soil_file]},
