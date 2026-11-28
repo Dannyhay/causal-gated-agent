@@ -1,0 +1,111 @@
+{
+ "store": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+ "hours_utc": [
+  6,
+  7,
+  8,
+  9
+ ],
+ "chunks": [
+  {
+   "key": "surface_pressure/1074078.0.0",
+   "bytes": 2388554,
+   "sha256": "d0d1dc4177522a9650de9318087e6a0dcb8e94735cb14f44ccf081134894bf48"
+  },
+  {
+   "key": "surface_pressure/1074079.0.0",
+   "bytes": 2390084,
+   "sha256": "4c9f3db9d8bbd71ef05c6a39efd088c581d64e0e2a364d042088470aba3aba0a"
+  },
+  {
+   "key": "surface_pressure/1074080.0.0",
+   "bytes": 2389884,
+   "sha256": "a7d13b016e7c1e490d7be1116c19ffec7b9facf1646d23128c8e349139d09d9b"
+  },
+  {
+   "key": "surface_pressure/1074081.0.0",
+   "bytes": 2389010,
+   "sha256": "5d5521c2a1ce37a62309f886a48a4a08a4b901a831bd8228862cc0a8fb8ef838"
+  },
+  {
+   "key": "2m_temperature/1074078.0.0",
+   "bytes": 2322561,
+   "sha256": "687c06747fbb6c1158657b211452a4f9106e72ec1701930c2eb965e0f8eab0e9"
+  },
+  {
+   "key": "2m_temperature/1074079.0.0",
+   "bytes": 2322782,
+   "sha256": "73eae8f24c2bbef73f8a3021857da627096c043f6a3082ada8caf529cacf5799"
+  },
+  {
+   "key": "2m_temperature/1074080.0.0",
+   "bytes": 2322910,
+   "sha256": "d72218f6c4771b00a1d59bdb7aee5f1f1d7227c016a7a8ab9d68c57cb92e2b01"
+  },
+  {
+   "key": "2m_temperature/1074081.0.0",
+   "bytes": 2323210,
+   "sha256": "77c9d6d00e174ba2889582900da32dba073df1ef7eec4b9d473f5fef624919b1"
+  },
+  {
+   "key": "2m_dewpoint_temperature/1074078.0.0",
+   "bytes": 2347617,
+   "sha256": "b762df079d1a31493053a1b5aca1a620d1c279332b5457a4da26f0292c959099"
+  },
+  {
+   "key": "2m_dewpoint_temperature/1074079.0.0",
+   "bytes": 2346134,
+   "sha256": "81f138bd08b0f3bf170eaad9da4113c258e80a444b7ff4434db422efe14aca55"
+  },
+  {
+   "key": "2m_dewpoint_temperature/1074080.0.0",
+   "bytes": 2347126,
+   "sha256": "dd9cd5197bfd72fdb035bc947d542a001f6cdea805eac0f49754a9d45d21ea00"
+  },
+  {
+   "key": "2m_dewpoint_temperature/1074081.0.0",
+   "bytes": 2346741,
+   "sha256": "4e152fa904a3bed357b95f2956af04559a55afbc152175d9a03cef680da22607"
+  },
+  {
+   "key": "boundary_layer_height/1074078.0.0",
+   "bytes": 3184948,
+   "sha256": "f58336eb51a73271f1a08e01246c0ccfecbe104fcc557eb26e32e03c9d400cf6"
+  },
+  {
+   "key": "boundary_layer_height/1074079.0.0",
+   "bytes": 3184384,
+   "sha256": "92f44736a5cf58dd799d9bccfb4e65e19f831bb7e77b94b48b14f24078337747"
+  },
+  {
+   "key": "boundary_layer_height/1074080.0.0",
+   "bytes": 3186648,
+   "sha256": "4f5608481f14089e89bda7beaf0631d451651547d36d214ce1c87196275a1e99"
+  },
+  {
+   "key": "boundary_layer_height/1074081.0.0",
+   "bytes": 3188864,
+   "sha256": "3efeb60d7d65f14e9d6894edc13a610b95501d275e86cbb30bb10f82d60f852f"
+  },
+  {
+   "key": "geopotential_at_surface/1074078.0.0",
+   "bytes": 2765168,
+   "sha256": "73c7d49a37213914fc780fc9357654482131006fa47084119978a543282592c5"
+  },
+  {
+   "key": "geopotential_at_surface/1074079.0.0",
+   "bytes": 2765168,
+   "sha256": "73c7d49a37213914fc780fc9357654482131006fa47084119978a543282592c5"
+  },
+  {
+   "key": "geopotential_at_surface/1074080.0.0",
+   "bytes": 2765168,
+   "sha256": "73c7d49a37213914fc780fc9357654482131006fa47084119978a543282592c5"
+  },
+  {
+   "key": "geopotential_at_surface/1074081.0.0",
+   "bytes": 2765168,
+   "sha256": "73c7d49a37213914fc780fc9357654482131006fa47084119978a543282592c5"
+  }
+ ]
+}

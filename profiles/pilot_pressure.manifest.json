@@ -1,0 +1,131 @@
+{
+ "store": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+ "hours_utc": [
+  6,
+  7,
+  8,
+  9
+ ],
+ "chunks": [
+  {
+   "key": "temperature/1074078.0.0.0",
+   "bytes": 85008718,
+   "sha256": "1447a67c5364ce7afe2164338ebec1f5cd56924ef246505a1c4e03e14723fed0"
+  },
+  {
+   "key": "temperature/1074079.0.0.0",
+   "bytes": 85019247,
+   "sha256": "1eb1003745ab3610ed050751da728cc7f7a404a7737e0815ef0900b29533b6b1"
+  },
+  {
+   "key": "temperature/1074080.0.0.0",
+   "bytes": 85029352,
+   "sha256": "07bea3b41be726ed56d275c192c151741a0c2a7c7f15b66ca5dba231a0fd24ca"
+  },
+  {
+   "key": "temperature/1074081.0.0.0",
+   "bytes": 85031095,
+   "sha256": "672c7dfb358f0bdb1491212aabc12248294ebfc93affde1452ab16d43608a98d"
+  },
+  {
+   "key": "specific_humidity/1074078.0.0.0",
+   "bytes": 102577220,
+   "sha256": "71c1c2d0535bc708187750153253dfd7f37ea468625c596214897e66ea560160"
+  },
+  {
+   "key": "specific_humidity/1074079.0.0.0",
+   "bytes": 102556761,
+   "sha256": "b7d3ccf33706ddc99c084c0b4d5e7e3cc0fd63d8297c2d48cb9ffca8526d92e4"
+  },
+  {
+   "key": "specific_humidity/1074080.0.0.0",
+   "bytes": 102531096,
+   "sha256": "17be56ea9a20167c31a2d4da5e636f7fd6f53f27476114e01363403b4132cb5e"
+  },
+  {
+   "key": "specific_humidity/1074081.0.0.0",
+   "bytes": 102501173,
+   "sha256": "373633dceb65eff87c4486b062a7b895bf9f3cfcf3ebdea59f811e890e9687b5"
+  },
+  {
+   "key": "geopotential/1074078.0.0.0",
+   "bytes": 80247273,
+   "sha256": "20c0e02885936ccf6fd9ffd0c4abeed060b63112441ac75b8c00a85db905dc67"
+  },
+  {
+   "key": "geopotential/1074079.0.0.0",
+   "bytes": 80348321,
+   "sha256": "ef55b5bb856e5d8b6b0e81a8b808fdcfcefde8200bc930adf9c1dacc16e55625"
+  },
+  {
+   "key": "geopotential/1074080.0.0.0",
+   "bytes": 80354102,
+   "sha256": "67b509154c9766ae417f6de09d6b73c90f181cc3e1bf52e7d3b927eb9ac9be7b"
+  },
+  {
+   "key": "geopotential/1074081.0.0.0",
+   "bytes": 80404655,
+   "sha256": "d979c10f5d997830f462ca1908d82942d1176a9d6f0c5073bdf0bc9012405d43"
+  },
+  {
+   "key": "u_component_of_wind/1074078.0.0.0",
+   "bytes": 116815529,
+   "sha256": "6973fc56bd4628966b25647778ab64935262d5936727efe48c115a43e916e141"
+  },
+  {
+   "key": "u_component_of_wind/1074079.0.0.0",
+   "bytes": 116802780,
+   "sha256": "bc5f6010a2e70c4fa66b63c5cbcfe1911b60d117bcdb029310fd8df4e6a430d2"
+  },
+  {
+   "key": "u_component_of_wind/1074080.0.0.0",
+   "bytes": 116820236,
+   "sha256": "a02646bd0b48b38392674246ee6accb6661f2711bd52ee20a86c71ff71cd4b8d"
+  },
+  {
+   "key": "u_component_of_wind/1074081.0.0.0",
+   "bytes": 116832123,
+   "sha256": "bc1f91e62982736eb7b80135b6efcc3b65b7830283e14dca3c26cd1250efe7ce"
+  },
+  {
+   "key": "v_component_of_wind/1074078.0.0.0",
+   "bytes": 121773120,
+   "sha256": "cdc6ee0829243dadb9d16cd6be5d47f4187790af569fb1443cb7af6065f5229d"
+  },
+  {
+   "key": "v_component_of_wind/1074079.0.0.0",
+   "bytes": 121748635,
+   "sha256": "80726dfe3e592fe402cc0bc5175161fe9728dd2aef429b098bbabe1ffee12d41"
+  },
+  {
+   "key": "v_component_of_wind/1074080.0.0.0",
+   "bytes": 121750455,
+   "sha256": "62401df33a32594677bf36b59cb04aa0283f981ce111b8bec87a3e7c152cabce"
+  },
+  {
+   "key": "v_component_of_wind/1074081.0.0.0",
+   "bytes": 121727624,
+   "sha256": "48c34d210c98f89c6428961455c1851f88c70ca45844b8c5e8c639db19031df1"
+  },
+  {
+   "key": "vertical_velocity/1074078.0.0.0",
+   "bytes": 127093175,
+   "sha256": "6a41e1cff95e25177ed67be1beed64c44600ddd0f46c07c2399e4fa3feff742c"
+  },
+  {
+   "key": "vertical_velocity/1074079.0.0.0",
+   "bytes": 127128377,
+   "sha256": "aad62a76436a1c3bf1960d5c5d1cc277177690d572455f41dd76d5e0d1a64669"
+  },
+  {
+   "key": "vertical_velocity/1074080.0.0.0",
+   "bytes": 127091851,
+   "sha256": "6e27ef384fbd5b67f4b8a016687e653acce734ee32a9ad5293258d41a8f2ffaf"
+  },
+  {
+   "key": "vertical_velocity/1074081.0.0.0",
+   "bytes": 127111634,
+   "sha256": "58d34de146eab54d3a491f2f19eaad4c78f9cf5741adba828cde8bf044620108"
+  }
+ ]
+}
