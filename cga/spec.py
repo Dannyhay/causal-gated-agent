@@ -67,8 +67,12 @@ class ExperimentSpec:
 
 
 def json_schema():
-    """JSON Schema for structured output (Claude tool input / Ollama `format`)."""
-    s = lambda *e: {"type": ["string", "null"], "enum": [*e, None]}
+    """JSON Schema for structured output (Claude tool input / Ollama `format`).
+
+    Only `question` and `status` are required; an unknown or inapplicable field is omitted rather than
+    sent as null, so no property needs a nullable union (some tool-schema validators reject those).
+    """
+    s = lambda *e: {"type": "string", "enum": list(e)}
     arr = lambda e: {"type": "array", "items": {"type": "string", "enum": list(e)}, "uniqueItems": True}
     return {
         "type": "object",
@@ -77,13 +81,14 @@ def json_schema():
         "properties": {
             "question": {"type": "string"},
             "status": {"type": "string", "enum": list(STATUS)},
-            "refusal_reason": {"type": ["string", "null"]},
+            "refusal_reason": {"type": "string"},
             "question_type": s(*QUESTION_TYPES),
-            "site": {"type": ["string", "null"]},
-            "paired_site": {"type": ["string", "null"]},
-            "window": {"type": ["array", "null"], "items": {"type": "string", "format": "date"}, "minItems": 2, "maxItems": 2},
+            "site": {"type": "string"},
+            "paired_site": {"type": "string"},
+            "window": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2,
+                       "description": "[first, last] inclusive ISO dates, e.g. 2022-07-08"},
             "event_definition": s(*EVENT_DEFINITIONS),
-            "event_source": {"type": ["string", "null"]},
+            "event_source": {"type": "string"},
             "engine": s(*ENGINES),
             "control": s(*CONTROLS),
             "intervention": s(*INTERVENTIONS),

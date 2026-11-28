@@ -9,7 +9,35 @@ tools use the Anthropic shape: {"name", "description", "input_schema"}.
 """
 import json
 import os
+import time
+import urllib.error
 import urllib.request
+
+
+class LLMError(RuntimeError):
+    """An HTTP error from a backend, carrying the server's own explanation."""
+
+
+def post(url, headers, body, timeout, retries=2):
+    """POST JSON and return the parsed response. On an HTTP error, raise LLMError with the response body,
+    which is where the API says what was wrong. Retries 429 and 5xx once or twice."""
+    data = json.dumps(body).encode()
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(url, data=data, method="POST", headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode(errors="replace")[:4000]
+            if e.code in (408, 429, 500, 502, 503, 529) and attempt < retries:
+                time.sleep(2 ** attempt)
+                continue
+            raise LLMError(f"HTTP {e.code} from {url}: {detail}") from None
+        except urllib.error.URLError as e:
+            if attempt < retries:
+                time.sleep(2 ** attempt)
+                continue
+            raise LLMError(f"Could not reach {url}: {e.reason}") from None
 
 
 class Backend:
@@ -70,10 +98,8 @@ class Claude(Backend):
     def chat(self, system, turns, tools):
         body = dict(model=self.model, max_tokens=self.max_tokens, temperature=self.temperature, system=system,
                     tools=tools, messages=self._messages(turns))
-        req = urllib.request.Request(self.url, data=json.dumps(body).encode(), method="POST", headers={
-            **self.auth["headers"], "anthropic-version": "2023-06-01", "content-type": "application/json"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            resp = json.loads(r.read())
+        resp = post(self.url, {**self.auth["headers"], "anthropic-version": "2023-06-01",
+                               "content-type": "application/json"}, body, timeout=120)
         text = "".join(b.get("text", "") for b in resp["content"] if b["type"] == "text")
         calls = [dict(id=b["id"], name=b["name"], input=b["input"]) for b in resp["content"] if b["type"] == "tool_use"]
         return dict(text=text, tool_calls=calls, raw_usage=resp.get("usage", {}))
@@ -106,10 +132,7 @@ class Ollama(Backend):
                     messages=self._messages(system, turns),
                     tools=[{"type": "function", "function": {"name": t["name"], "description": t["description"],
                                                              "parameters": t["input_schema"]}} for t in tools])
-        req = urllib.request.Request(self.url, data=json.dumps(body).encode(), method="POST",
-                                     headers={"content-type": "application/json"})
-        with urllib.request.urlopen(req, timeout=600) as r:
-            resp = json.loads(r.read())
+        resp = post(self.url, {"content-type": "application/json"}, body, timeout=600)
         msg = resp.get("message", {})
         calls = []
         for i, c in enumerate(msg.get("tool_calls") or []):
@@ -144,3 +167,30 @@ class Mock(Backend):
 
 def backend(name, **kw):
     return {"claude": Claude, "ollama": Ollama}[name](**kw)
+
+
+def _check(argv=None):
+    """Smallest possible calls, to separate credentials from the tool schema.
+
+        python -m cga.llm [--backend claude|ollama] [--model ID]
+    """
+    import argparse
+    from .planner import _tools
+    p = argparse.ArgumentParser(description=_check.__doc__)
+    p.add_argument("--backend", choices=["claude", "ollama"], default="claude")
+    p.add_argument("--model")
+    a = p.parse_args(argv)
+    b = backend(a.backend, **({"model": a.model} if a.model else {}))
+    print("backend:", b.describe())
+    for label, tools in (("plain message", []), ("with the planner's tools", _tools())):
+        try:
+            r = b.chat("Reply with the single word: ok", [{"role": "user", "text": "ping"}], tools)
+            print(f"  {label}: ok -- {r['text'][:60]!r} tool_calls={len(r['tool_calls'])} usage={r['raw_usage']}")
+        except LLMError as e:
+            print(f"  {label}: FAILED\n    {e}")
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_check())
