@@ -42,7 +42,11 @@ python -m cga.bench --backend claude --archive-dir ... --out results/bench_claud
 python -m unittest discover tests                      # CGA_ARCHIVE_DIR=... adds the real-archive tests
 ```
 
-Model IDs: `CGA_CLAUDE_MODEL` (default `claude-sonnet-5-5`), `CGA_OLLAMA_MODEL` (default `qwen3:8b`). Temperature 0.
+Model IDs: `CGA_CLAUDE_MODEL` (default `claude-sonnet-5-5`), `CGA_OLLAMA_MODEL` (default `qwen3:8b`).
+
+`temperature` is not sent to the hosted backend: current models deprecate the field and reject the request. Sampling variation is therefore measured rather than suppressed — use `cga.bench --repeats 3` and read `run_to_run_identical_specs`. The local backend still runs at temperature 0.
+
+Check the connection before a run: `python -m cga.llm [--backend ollama] [--model ID]` makes a plain call and a call carrying the planner's tools, and prints the API's own error if either fails.
 
 ## Status
 

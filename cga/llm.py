@@ -61,7 +61,9 @@ class Claude(Backend):
     """
     name = "claude"
 
-    def __init__(self, model=None, temperature=0.0, max_tokens=2048, url=None):
+    def __init__(self, model=None, temperature=None, max_tokens=2048, url=None):
+        # temperature is left unset by default: current models deprecate it and reject the field.
+        # Run-to-run variation is therefore measured (cga.bench --repeats), not suppressed.
         self.model = model or os.environ.get("CGA_CLAUDE_MODEL", "claude-sonnet-5-5")
         self.temperature, self.max_tokens = temperature, max_tokens
         self.url = url or os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/") + "/v1/messages"
@@ -96,8 +98,10 @@ class Claude(Backend):
         return out
 
     def chat(self, system, turns, tools):
-        body = dict(model=self.model, max_tokens=self.max_tokens, temperature=self.temperature, system=system,
+        body = dict(model=self.model, max_tokens=self.max_tokens, system=system,
                     tools=tools, messages=self._messages(turns))
+        if self.temperature is not None:
+            body["temperature"] = self.temperature
         resp = post(self.url, {**self.auth["headers"], "anthropic-version": "2023-06-01",
                                "content-type": "application/json"}, body, timeout=120)
         text = "".join(b.get("text", "") for b in resp["content"] if b["type"] == "text")
@@ -111,7 +115,7 @@ class Ollama(Backend):
 
     def __init__(self, model=None, temperature=0.0, url=None):
         self.model = model or os.environ.get("CGA_OLLAMA_MODEL", "qwen3:8b")
-        self.temperature = temperature
+        self.temperature = temperature      # Ollama accepts it; left at 0 for the local backend
         self.url = url or os.environ.get("OLLAMA_URL", "http://localhost:11434") + "/api/chat"
 
     @staticmethod
@@ -128,7 +132,8 @@ class Ollama(Backend):
         return out
 
     def chat(self, system, turns, tools):
-        body = dict(model=self.model, stream=False, options={"temperature": self.temperature},
+        body = dict(model=self.model, stream=False,
+                    options={} if self.temperature is None else {"temperature": self.temperature},
                     messages=self._messages(system, turns),
                     tools=[{"type": "function", "function": {"name": t["name"], "description": t["description"],
                                                              "parameters": t["input_schema"]}} for t in tools])
@@ -179,8 +184,10 @@ def _check(argv=None):
     p = argparse.ArgumentParser(description=_check.__doc__)
     p.add_argument("--backend", choices=["claude", "ollama"], default="claude")
     p.add_argument("--model")
+    p.add_argument("--temperature", type=float, help="only for models that still accept it")
     a = p.parse_args(argv)
-    b = backend(a.backend, **({"model": a.model} if a.model else {}))
+    kw = {k: v for k, v in (("model", a.model), ("temperature", a.temperature)) if v is not None}
+    b = backend(a.backend, **kw)
     print("backend:", b.describe())
     for label, tools in (("plain message", []), ("with the planner's tools", _tools())):
         try:
