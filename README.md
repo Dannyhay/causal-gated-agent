@@ -52,7 +52,7 @@ Four afternoons were simulated (13, 14, 16, 17 July). 15 July was excluded becau
 
 ## Protocol and timestamps
 
-The gates, benchmark questions and reference spec were committed before any event simulation: tag `protocol-v1` (27 Nov 2026, 21:07 CET) and the pre-simulation amendment `protocol-v1.1` (21:16). These are local commit times; the first push to GitHub was later, after results existed, so the public record shows only that the protocol is no later than the push. The protocol files are unchanged since `protocol-v1.1`. Choices made after the freeze are listed in `benchmark/amendment_2026-11-28_DRAFT.md` (post hoc, not yet adopted).
+The gates, benchmark questions and reference spec were committed before any event simulation: tag `protocol-v1` (27 Nov 2026, 21:07 CET) and the pre-simulation amendment `protocol-v1.1` (21:16). These are local commit times; the first push to GitHub was later, after results existed, so the public record shows only that the protocol is no later than the push. The gate thresholds, benchmark questions and reference spec are unchanged since `protocol-v1`/`v1.1`. Choices made after the freeze are recorded in `benchmark/amendment_2026-11-28.md`, adopted as `protocol-v1.2`; that amendment was written *after* the runs it describes and says so.
 
 ## Repository layout
 
@@ -92,7 +92,7 @@ python test_pilot_pair.py /path/to/CLASS_package /path/to/EUF_ES-LM2_FLUXNET_201
 
 Code: MIT (see `LICENSE`).
 
-Tower data: derived tables in `results/` contain values from the FLUXNET product for ES-LM2, shared under CC-BY-4.0. FLUXNET data products were produced and harmonized by eddy covariance regional networks and data processing centers, including AmeriFlux, ChinaFlux, European Fluxes Database, ICOS, JapanFlux, KoFlux, OzFlux, SAEON, and TERN. These products also include a modified version of ERA5 hourly data provided by the Copernicus Climate Change Service. Site citation for ES-LM2: **[add the DOI from the download metadata]**. The raw FLUXNET archive is not redistributed here; download it from the ICOS Carbon Portal.
+Tower data: derived tables in `results/` contain values from the FLUXNET product for ES-LM2, shared under CC-BY-4.0. FLUXNET data products were produced and harmonized by eddy covariance regional networks and data processing centers, including AmeriFlux, ChinaFlux, European Fluxes Database, ICOS, JapanFlux, KoFlux, OzFlux, SAEON, and TERN. These products also include a modified version of ERA5 hourly data provided by the Copernicus Climate Change Service. Site: ES-LM2, "Majadas del Tietar South", 39.934593 N, 5.775881 W, 265 m, savanna; PI Sung-Ching Lee ([ICOS station metadata](https://meta.icos-cp.eu/resources/stations/ES_ES-LM2)). That page carries no citation or DOI of its own, and CC-BY-4.0 requires a per-site data citation, so **the ES-LM2 data citation and PID/DOI from the download metadata must be added here before this repository is made public or cited**. The raw FLUXNET archive is not redistributed here; download it from the ICOS Carbon Portal.
 
 ERA5: `profiles/` contains extractions from ERA5 hourly data on pressure and single levels (Hersbach et al. 2020), read from the ARCO-ERA5 store (Carver & Merose 2023). Contains modified Copernicus Climate Change Service information (2026).
 

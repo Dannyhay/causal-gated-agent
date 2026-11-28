@@ -31,7 +31,7 @@ ERA5 BLH at 14 UTC is 2168 m above the cell, about 2395 m above the tower. Profi
 
 ## Still open
 
-- Confirm `PA_F` is present in the FLUXNET-2025 ES-LM2 archive, and the tower elevation, from site metadata.
+- ~~Tower elevation~~ 265 m, from the ICOS station metadata; `PA_F` confirmed present and measured.
 - The height operator still uses d = ⅔·8.7 m, which the CLASS surface layer does not include (inconsistent with G4's "consistent roughness/displacement").
 - The pilot driver initialises at the fixed 13 July 08 UTC. The seasonal G7 runs need a per-day loop over `profiles/<batch>_*.nc`.
 - Subsidence: `sw_ac` with ERA5 `w` (moving the free-tropospheric profile) is not used. ws = −divU·h from ω at h only.

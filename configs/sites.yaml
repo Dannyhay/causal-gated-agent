@@ -1,9 +1,12 @@
 # Site registry for the planner's lookup tools. "supported" = the current executor can run it.
 ES-LM2:
-  name: Majadas de Tietar, tower ES-LM2
-  aliases: [Majadas, Majadas de Tietar, ES-LM2]
-  lat: 39.934592
+  name: Majadas del Tietar South (tower ES-LM2)
+  aliases: [Majadas, Majadas de Tietar, Majadas del Tietar South, ES-LM2]
+  lat: 39.934593
   lon: -5.775881
+  elevation_m: 265          # ICOS station metadata, meta.icos-cp.eu/resources/stations/ES_ES-LM2
+  metadata: https://meta.icos-cp.eu/resources/stations/ES_ES-LM2
+  principal_investigator: Sung-Ching Lee
   archive: EUF_ES-LM2_FLUXNET_2014-2024_v1.3_r1.zip
   years: [2014, 2024]
   soil_depths_m: [0.05, 0.10, 0.20, 0.30]
