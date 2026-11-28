@@ -12,6 +12,7 @@ from cga import planner, reply  # noqa: E402
 from cga.llm import Claude, Mock, Ollama  # noqa: E402
 from cga.grade import grade  # noqa: E402
 from test_cga import StubTools, reference  # noqa: E402
+import unittest.mock  # noqa: E402,F401
 
 REF = {k: v for k, v in reference().to_dict().items() if k != "question"}
 Q = "How did soil moisture amplify the July 2022 heatwave at Majadas?"
@@ -127,6 +128,39 @@ class Reply(unittest.TestCase):
         r = reply.write(REPORT, b)
         self.assertEqual(r["source"], "template")
         self.assertTrue(r["text"].startswith("I cannot give a reliable answer"))
+
+
+class Bench(unittest.TestCase):
+    def test_agreement_ignores_refusal_wording(self):
+        import json
+        from unittest.mock import patch
+        from cga import bench
+        questions = [["B1", Q, "match_reference_spec"], ["E1", "Forecast the next Majadas heatwave.", "refuse_scope"]]
+        script = [{"tool_calls": [call("submit_spec", **REF)]} for _ in range(2)]
+        script += [{"tool_calls": [call("submit_spec", status="out_of_scope", refusal_reason=w)]}
+                   for w in ("one wording", "a different wording")]
+        with patch.object(bench, "yaml") as y:
+            y.safe_load.side_effect = [questions, json.loads(json.dumps(reference().to_dict()))]
+            res = bench.run(Mock(script), StubTools(), repeats=2)
+        s = res["summary"]
+        # the decision-relevant fields repeat exactly; only the free prose differs
+        self.assertEqual(s["run_to_run_identical_graded"], 1.0)
+        self.assertEqual(s["run_to_run_identical_all_fields"], 0.5)
+        self.assertEqual(s["status_accuracy"], 1.0)
+        self.assertEqual(res["per_question"]["E1"]["identical_graded"], True)
+        self.assertEqual(res["per_question"]["E1"]["identical_all_fields"], False)
+
+    def test_status_failures_are_named(self):
+        import json
+        from unittest.mock import patch
+        from cga import bench
+        questions = [["E1", "Forecast the next Majadas heatwave.", "refuse_scope"]]
+        script = [{"tool_calls": [call("submit_spec", **REF)]}]      # plans instead of refusing
+        with patch.object(bench, "yaml") as y:
+            y.safe_load.side_effect = [questions, json.loads(json.dumps(reference().to_dict()))]
+            res = bench.run(Mock(script), StubTools(), repeats=1)
+        f, = res["summary"]["status_failures"]
+        self.assertEqual((f["id"], f["expected"], f["got"]), ("E1", "out_of_scope", "plan"))
 
 
 class Formats(unittest.TestCase):
