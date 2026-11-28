@@ -1,0 +1,128 @@
+"""LLM backends behind one normalised interface. Standard library only (urllib), no SDKs.
+
+Conversation turns (normalised):
+    {"role": "user", "text": str}
+    {"role": "assistant", "text": str, "tool_calls": [{"id", "name", "input"}]}
+    {"role": "tool", "results": [{"id", "name", "content": str}]}
+Backend.chat(system, turns, tools) -> {"text": str, "tool_calls": [...], "raw_usage": {...}}
+tools use the Anthropic shape: {"name", "description", "input_schema"}.
+"""
+import json
+import os
+import urllib.request
+
+
+class Backend:
+    name = "base"
+    model = None
+
+    def chat(self, system, turns, tools):
+        raise NotImplementedError
+
+    def describe(self):
+        return dict(backend=self.name, model=self.model, temperature=getattr(self, "temperature", None))
+
+
+class Claude(Backend):
+    """Anthropic Messages API (https://docs.claude.com). Needs ANTHROPIC_API_KEY."""
+    name = "claude"
+
+    def __init__(self, model=None, temperature=0.0, max_tokens=2048, url="https://api.anthropic.com/v1/messages"):
+        self.model = model or os.environ.get("CGA_CLAUDE_MODEL", "claude-sonnet-5-5")
+        self.temperature, self.max_tokens, self.url = temperature, max_tokens, url
+        self.key = os.environ.get("ANTHROPIC_API_KEY")
+        if not self.key:
+            raise RuntimeError("Set ANTHROPIC_API_KEY to use the Claude backend")
+
+    @staticmethod
+    def _messages(turns):
+        out = []
+        for t in turns:
+            if t["role"] == "user":
+                out.append({"role": "user", "content": t["text"]})
+            elif t["role"] == "assistant":
+                blocks = ([{"type": "text", "text": t["text"]}] if t.get("text") else [])
+                blocks += [{"type": "tool_use", "id": c["id"], "name": c["name"], "input": c["input"]} for c in t.get("tool_calls", [])]
+                out.append({"role": "assistant", "content": blocks})
+            elif t["role"] == "tool":
+                out.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": r["id"], "content": r["content"]}
+                                                        for r in t["results"]]})
+        return out
+
+    def chat(self, system, turns, tools):
+        body = dict(model=self.model, max_tokens=self.max_tokens, temperature=self.temperature, system=system,
+                    tools=tools, messages=self._messages(turns))
+        req = urllib.request.Request(self.url, data=json.dumps(body).encode(), method="POST", headers={
+            "x-api-key": self.key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            resp = json.loads(r.read())
+        text = "".join(b.get("text", "") for b in resp["content"] if b["type"] == "text")
+        calls = [dict(id=b["id"], name=b["name"], input=b["input"]) for b in resp["content"] if b["type"] == "tool_use"]
+        return dict(text=text, tool_calls=calls, raw_usage=resp.get("usage", {}))
+
+
+class Ollama(Backend):
+    """Local open-weight model through Ollama's /api/chat (tool calling). No data leaves the machine."""
+    name = "ollama"
+
+    def __init__(self, model=None, temperature=0.0, url=None):
+        self.model = model or os.environ.get("CGA_OLLAMA_MODEL", "qwen3:8b")
+        self.temperature = temperature
+        self.url = url or os.environ.get("OLLAMA_URL", "http://localhost:11434") + "/api/chat"
+
+    @staticmethod
+    def _messages(system, turns):
+        out = [{"role": "system", "content": system}]
+        for t in turns:
+            if t["role"] == "user":
+                out.append({"role": "user", "content": t["text"]})
+            elif t["role"] == "assistant":
+                out.append({"role": "assistant", "content": t.get("text", ""),
+                            "tool_calls": [{"function": {"name": c["name"], "arguments": c["input"]}} for c in t.get("tool_calls", [])]})
+            elif t["role"] == "tool":
+                out += [{"role": "tool", "content": r["content"], "tool_name": r["name"]} for r in t["results"]]
+        return out
+
+    def chat(self, system, turns, tools):
+        body = dict(model=self.model, stream=False, options={"temperature": self.temperature},
+                    messages=self._messages(system, turns),
+                    tools=[{"type": "function", "function": {"name": t["name"], "description": t["description"],
+                                                             "parameters": t["input_schema"]}} for t in tools])
+        req = urllib.request.Request(self.url, data=json.dumps(body).encode(), method="POST",
+                                     headers={"content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            resp = json.loads(r.read())
+        msg = resp.get("message", {})
+        calls = []
+        for i, c in enumerate(msg.get("tool_calls") or []):
+            args = c["function"].get("arguments", {})
+            if isinstance(args, str):
+                args = json.loads(args)
+            calls.append(dict(id=f"call_{len(turns)}_{i}", name=c["function"]["name"], input=args))
+        return dict(text=msg.get("content", ""), tool_calls=calls,
+                    raw_usage={k: resp.get(k) for k in ("prompt_eval_count", "eval_count", "total_duration")})
+
+
+class Mock(Backend):
+    """Replays a script: a list of responses, each {"text": ..., "tool_calls": [{"name", "input"}]}."""
+    name = "mock"
+
+    def __init__(self, script, model="scripted"):
+        self.script, self.model, self.calls = list(script), model, 0
+
+    def chat(self, system, turns, tools):
+        if self.calls >= len(self.script):
+            raise RuntimeError("Mock script exhausted")
+        r = self.script[self.calls]
+        self.calls += 1
+        names = {t["name"] for t in tools}
+        calls = []
+        for i, c in enumerate(r.get("tool_calls", [])):
+            if c["name"] not in names:
+                raise RuntimeError(f"Mock called unknown tool {c['name']}")
+            calls.append(dict(id=f"mock_{self.calls}_{i}", name=c["name"], input=c["input"]))
+        return dict(text=r.get("text", ""), tool_calls=calls, raw_usage={})
+
+
+def backend(name, **kw):
+    return {"claude": Claude, "ollama": Ollama}[name](**kw)

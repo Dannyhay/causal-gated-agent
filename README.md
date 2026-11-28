@@ -2,7 +2,7 @@
 
 **A verification-gated workflow for land–atmosphere questions: it runs a process model and refuses to report a result that fails a physics or observation check.**
 
-Status: prototype, in development (November 2026). The deterministic pipeline runs end to end on real data. The LLM layers (question → spec, and the written reply) are not built yet.
+Status: prototype, in development (November 2026). The deterministic pipeline runs end to end on real data. The LLM layers (question → spec planner, slot-filling reply writer) are built and tested with scripted responses; live Claude and Ollama runs are next. See `AGENT.md`.
 
 ## What it does
 
@@ -10,7 +10,7 @@ A question such as *"How did soil moisture amplify the 2022 heatwave at ES-LM2 (
 
 ```mermaid
 flowchart TD
-    Q[Natural-language question] --> P[LLM planner<br/><i>not built yet</i>]
+    Q[Natural-language question] --> P[LLM planner<br/>tools + validator retries]
     P --> S[Experiment spec<br/>frozen protocol, gates.yaml]
     S --> R[CLASS4GL runs<br/>5 soil states x 12 parameter sets]
     T[(Tower data<br/>FLUXNET ES-LM2)] --> R
@@ -18,7 +18,7 @@ flowchart TD
     R --> G[Deterministic gates<br/>G1-G8]
     T --> G
     G --> D{Answer / withhold / refuse}
-    D --> W[Reply with numeric grounding check<br/>template now, LLM writer later]
+    D --> W[LLM reply, slot-filled numbers<br/>checked by code, template fallback]
 ```
 
 Design rules:
@@ -57,6 +57,7 @@ The gates, benchmark questions and reference spec were committed before any even
 | `score_gates.py`, `score_g6.py` | gate scoring, decision and grounded reply |
 | `results/` | derived tables and the event run cards, scores and replies |
 | `patches/` | pandas ≥ 2 fix for CLASS4GL `sw_ap` (if your copy lacks it) |
+| `cga/`, `prompts/`, `AGENT.md` | planner, validator, executor, reply writer, LLM backends |
 | `ATMOSPHERE.md`, `SWEEP_AND_ARCO.md`, `JULY13.md` | design notes |
 
 ## Running it
